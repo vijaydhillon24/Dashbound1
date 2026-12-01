@@ -3222,23 +3222,14 @@
       -webkit-backdrop-filter: blur(12px);
       z-index: 45;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding: max(10px, env(safe-area-inset-top, 10px)) max(12px, env(safe-area-inset-right, 12px)) max(16px, env(safe-area-inset-bottom, 16px)) max(12px, env(safe-area-inset-left, 12px));
+      justify-content: center;
+      padding: max(8px, env(safe-area-inset-top, 8px)) max(12px, env(safe-area-inset-right, 12px)) max(10px, env(safe-area-inset-bottom, 10px)) max(12px, env(safe-area-inset-left, 12px));
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
+      overflow: hidden;
       box-sizing: border-box;
-    }
-    #infoModal::before,
-    #infoModal::after {
-      content: '';
-      margin: auto;
     }
     #infoModal.active {
       opacity: 1;
@@ -3248,27 +3239,27 @@
       background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 20px;
-      padding: 16px 20px;
-      padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+      padding: clamp(10px, 1.8vh, 16px) clamp(12px, 2vw, 20px);
       max-width: 680px;
-      width: 95%;
-      max-height: 100%;
+      width: 100%;
+      height: min(92vh, 620px);
+      max-height: calc(100% - 16px);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
       text-align: left;
       color: #F8FAFC;
       margin: auto;
       box-sizing: border-box;
+      overflow: hidden;
+      position: relative;
     }
     .info-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 4px;
+      flex-shrink: 0;
     }
     .info-title-group {
       display: flex;
@@ -3278,14 +3269,14 @@
     .info-badge {
       background: linear-gradient(135deg, #3B82F6, #2563EB);
       color: #FFF;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 1px;
       padding: 3px 8px;
       border-radius: 6px;
     }
     .info-title {
-      font-size: 20px;
+      font-size: clamp(18px, 3vw, 22px);
       font-weight: 900;
       letter-spacing: 1px;
       background: linear-gradient(180deg, #FFFFFF 0%, #FBBF24 100%);
@@ -3307,16 +3298,18 @@
       font-size: 15px;
       font-weight: bold;
       transition: all 0.15s ease;
+      flex-shrink: 0;
     }
     .info-close-btn:hover, .info-close-btn:active {
       background: rgba(239, 68, 68, 0.8);
       color: #fff;
     }
     .info-subtitle {
-      font-size: 12px;
+      font-size: clamp(12.5px, 1.8vw, 14px);
       color: #94A3B8;
       margin-bottom: 10px;
-      line-height: 1.3;
+      line-height: 1.4;
+      flex-shrink: 0;
     }
     .guide-grid {
       display: grid;
@@ -3344,9 +3337,9 @@
       margin-bottom: 6px;
     }
     .guide-chip {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 9999px;
       letter-spacing: 0.5px;
     }
@@ -3359,7 +3352,7 @@
       color: #0C4A6E;
     }
     .guide-item-title {
-      font-size: 14px;
+      font-size: clamp(14px, 2vw, 15.5px);
       font-weight: 800;
       color: #F8FAFC;
     }
@@ -3747,9 +3740,9 @@
     }
 
     .guide-caption {
-      font-size: 11px;
+      font-size: clamp(12px, 1.8vw, 13.5px);
       color: #CBD5E1;
-      line-height: 1.35;
+      line-height: 1.45;
     }
     .guide-caption strong {
       color: #FFF;
@@ -3760,13 +3753,14 @@
       display: flex;
       gap: 8px;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       background: rgba(15, 23, 42, 0.7);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
-      padding: 6px 12px;
+      padding: 8px 12px;
       margin-bottom: 10px;
-      font-size: 11px;
+      font-size: clamp(12px, 1.8vw, 13px);
       color: #94A3B8;
     }
     .control-key-item {
@@ -3777,39 +3771,42 @@
     .control-badge {
       font-weight: 800;
       color: #F8FAFC;
-      font-size: 10px;
+      font-size: 11px;
     }
     kbd {
       background: #334155;
       color: #F1F5F9;
       border: 1px solid #475569;
       border-radius: 4px;
-      padding: 1px 5px;
+      padding: 2px 6px;
       font-family: inherit;
-      font-size: 10px;
+      font-size: 11px;
       box-shadow: 0 1px 0 rgba(0,0,0,0.4);
     }
-    /* Guide Category Tabs */
+    /* Guide Category Tabs - Fixed at top of How to Play content */
     .guide-tabs {
       display: flex;
       gap: 6px;
-      margin-bottom: 12px;
-      background: rgba(15, 23, 42, 0.75);
+      margin-bottom: 10px;
+      background: rgba(15, 23, 42, 0.85);
       padding: 4px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 5;
     }
     .guide-tab {
       flex: 1;
       min-width: 85px;
-      padding: 7px 8px;
+      padding: 8px 10px;
       background: transparent;
       border: none;
       border-radius: 8px;
       color: #94A3B8;
-      font-size: 11px;
+      font-size: clamp(12px, 1.8vw, 13px);
       font-weight: 800;
       cursor: pointer;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -3825,15 +3822,40 @@
       color: #FFFFFF;
       box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
     }
+    /* Scrollable panels with dedicated vertical scrollbar & indicator */
     .guide-tab-panel {
       display: none;
-      animation: guidePanelIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: guidePanelIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .guide-tab-panel.active {
       display: block;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(56, 189, 248, 0.6) rgba(15, 23, 42, 0.5);
+    }
+    .guide-tab-panel::-webkit-scrollbar {
+      width: 6px;
+      display: block;
+    }
+    .guide-tab-panel::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 4px;
+    }
+    .guide-tab-panel::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.6);
+      border-radius: 4px;
+    }
+    .guide-tab-panel::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.9);
     }
     @keyframes guidePanelIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -3842,7 +3864,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
     .hazard-card, .pickup-card, .tip-card {
       background: rgba(30, 41, 59, 0.7);
@@ -3874,14 +3896,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: clamp(13.5px, 2vw, 15px);
       font-weight: 800;
       color: #F8FAFC;
     }
     .guide-card-badge {
-      font-size: 9px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 9999px;
       letter-spacing: 0.5px;
       white-space: nowrap;
@@ -3893,22 +3915,23 @@
     .badge-gem { background: rgba(168, 85, 247, 0.2); color: #C084FC; border: 1px solid rgba(168, 85, 247, 0.4); }
     .badge-life { background: rgba(34, 197, 94, 0.2); color: #4ADE80; border: 1px solid rgba(34, 197, 94, 0.4); }
     .guide-card-desc {
-      font-size: 11px;
-      color: #94A3B8;
-      line-height: 1.4;
+      font-size: clamp(12px, 1.8vw, 13.5px);
+      color: #CBD5E1;
+      line-height: 1.45;
     }
     .guide-card-desc strong {
-      color: #E2E8F0;
+      color: #FFF;
     }
     .guide-card-action {
-      font-size: 10px;
+      font-size: clamp(11.5px, 1.6vw, 12.5px);
       color: #38BDF8;
       background: rgba(15, 23, 42, 0.6);
-      padding: 4px 8px;
+      padding: 5px 10px;
       border-radius: 6px;
       border-left: 2.5px solid #38BDF8;
       margin-top: 2px;
       font-weight: 600;
+      line-height: 1.4;
     }
     .guide-card-action.hazard {
       color: #F87171;
@@ -3925,6 +3948,7 @@
       padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
     .guide-skip-btn {
       background: rgba(255, 255, 255, 0.08);
@@ -3932,7 +3956,7 @@
       color: #CBD5E1;
       padding: 10px 16px;
       border-radius: 12px;
-      font-size: 12px;
+      font-size: clamp(12px, 1.8vw, 13px);
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -3948,7 +3972,7 @@
       background: transparent;
       border: none;
       color: #64748B;
-      font-size: 11px;
+      font-size: clamp(11.5px, 1.6vw, 12.5px);
       font-weight: 700;
       cursor: pointer;
       padding: 6px 8px;
@@ -5500,16 +5524,19 @@
       .info-card {
         padding: 10px 14px !important;
         max-width: 600px !important;
+        height: min(94vh, 620px) !important;
+        max-height: calc(100% - 12px) !important;
       }
       .guide-grid {
         gap: 8px !important;
         margin-bottom: 6px !important;
       }
       .anim-stage {
-        height: 70px !important;
+        height: 74px !important;
       }
-      .btn-info-gotit {
-        min-height: 42px !important;
+      .btn-info-gotit,
+      #infoGotItBtn {
+        min-height: 40px !important;
         padding: 8px 16px !important;
         font-size: 13px !important;
       }
@@ -6250,6 +6277,136 @@
       }
     }
 
+    /* AAA Post-Game Run Performance Grade Stamp */
+    .run-grade-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 6px 0;
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .run-grade-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+    .run-grade-badge::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0) 100%);
+      transform: translateX(-100%);
+      animation: gradeShine 2.5s infinite;
+    }
+    @keyframes gradeShine {
+      0%, 40% { transform: translateX(-100%); }
+      60%, 100% { transform: translateX(100%); }
+    }
+    .run-grade-letter {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+    .run-grade-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .run-grade-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .run-grade-stars {
+      font-size: 11px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    /* Grade Color Schemes */
+    .run-grade-badge.grade-s-plus {
+      border-color: #F59E0B;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.5), inset 0 0 12px rgba(245, 158, 11, 0.2);
+    }
+    .run-grade-badge.grade-s-plus .run-grade-letter {
+      background: linear-gradient(135deg, #FFF 0%, #FDE047 50%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .run-grade-badge.grade-s-plus .run-grade-title { color: #FDE047; }
+
+    .run-grade-badge.grade-s {
+      border-color: #38BDF8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), inset 0 0 10px rgba(56, 189, 248, 0.15);
+    }
+    .run-grade-badge.grade-s .run-grade-letter {
+      background: linear-gradient(135deg, #FFF 0%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .run-grade-badge.grade-s .run-grade-title { color: #38BDF8; }
+
+    .run-grade-badge.grade-a {
+      border-color: #10B981;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+    }
+    .run-grade-badge.grade-a .run-grade-letter { color: #34D399; }
+    .run-grade-badge.grade-a .run-grade-title { color: #34D399; }
+
+    .run-grade-badge.grade-b {
+      border-color: #818CF8;
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.35);
+    }
+    .run-grade-badge.grade-b .run-grade-letter { color: #A5B4FC; }
+    .run-grade-badge.grade-b .run-grade-title { color: #A5B4FC; }
+
+    .run-grade-badge.grade-c {
+      border-color: #94A3B8;
+    }
+    .run-grade-badge.grade-c .run-grade-letter { color: #CBD5E1; }
+    .run-grade-badge.grade-c .run-grade-title { color: #94A3B8; }
+
+    .run-combat-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .combat-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #CBD5E1;
+      white-space: nowrap;
+    }
+    .combat-pill strong {
+      color: #38BDF8;
+      font-weight: 900;
+    }
+
+    /* Tactile button bounce on active touch */
+    .btn:active {
+      transform: scale(0.96) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -6563,6 +6720,22 @@
             <div id="newRecordBadge" style="display: none; background: #F59E0B; color: #000; font-weight: 800; font-size: 11px; padding: 3px 12px; border-radius: 9999px; margin-top: 4px; letter-spacing: 1px;">🎉 NEW BEST RECORD!</div>
             <div id="pursuerCaughtBadge" style="display: none; background: linear-gradient(135deg, #DC2626, #EF4444); color: #FFF; font-weight: 800; font-size: 11px; padding: 4px 14px; border-radius: 9999px; margin-top: 6px; letter-spacing: 1px; box-shadow: 0 0 14px rgba(239, 68, 68, 0.7); text-shadow: 0 1px 2px #000;">🚨 CAUGHT BY THE PURSUER!</div>
             <div id="goSkinBonusBadge" class="go-skin-bonus-badge">🪙 Blaze Runner: <strong>+5% Coin Collection</strong></div>
+          </div>
+
+          <!-- AAA Post-Game Run Performance Grade Stamp -->
+          <div class="run-grade-container" id="runGradeContainer">
+            <div class="run-grade-badge grade-s" id="runGradeBadge">
+              <span class="run-grade-letter" id="runGradeLetter">S</span>
+              <div class="run-grade-info">
+                <div class="run-grade-title" id="runGradeTitle">APEX RUNNER</div>
+                <div class="run-grade-stars" id="runGradeStars">⭐⭐⭐⭐</div>
+              </div>
+            </div>
+            <div class="run-combat-badges">
+              <span class="combat-pill" id="runNearMissPill">⚡ <strong id="goNearMissCount">0</strong> Close Calls</span>
+              <span class="combat-pill" id="runStompsPill">💥 <strong id="goStompCount">0</strong> Stomps</span>
+              <span class="combat-pill" id="runStreakPill">🔥 <strong id="goMaxStreakCount">0</strong> Streak</span>
+            </div>
           </div>
 
           <div class="stats-card">
@@ -6964,6 +7137,16 @@
           </div>
         </div>
 
+        <!-- Privacy Policy & Legal Access for Play Store Compliance -->
+        <div style="margin-top: 14px; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
+          <button id="settingsPrivacyBtn" style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; color: #38BDF8; font-size: 12px; font-weight: 700; padding: 8px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+            <span>📜 Privacy Policy & Terms of Service</span>
+          </button>
+          <button id="settingsAdPrivacyBtn" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; color: #34D399; font-size: 12px; font-weight: 700; padding: 8px 16px; cursor: pointer; display: none; align-items: center; gap: 6px;">
+            <span>🛡️ Manage Ad Privacy</span>
+          </button>
+        </div>
+
         <!-- Footer Note -->
         <div class="settings-footer-note">
           🔒 Preferences are automatically saved to your device under dashbound_settings.
@@ -7046,14 +7229,14 @@
         <div class="privacy-reader-content" id="privacyReaderContent">
           <div style="padding: 15px; font-family: sans-serif; line-height: 1.6; color: #333; overflow-y: auto; max-height: 70vh; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;">
             <h2 style="text-align: center;">Terms of Service &amp; Privacy Policy</h2>
-            <p style="text-align: center; font-size: 12px; color: #666;">Last Updated: September 10, 2026</p>
+            <p style="text-align: center; font-size: 12px; color: #666;">Effective Date: September 19, 2026 | Last Updated: September 19, 2026</p>
 
             <hr style="border: 1px solid #eee; margin: 15px 0;">
 
             <h3 style="color: #222;">PART 1: TERMS OF SERVICE</h3>
-            
+
             <h4>1. Acceptance of Terms</h4>
-            <p>Welcome to Dashbound, developed by Glitchora Studios! By accessing, downloading, or playing Dashbound (&quot;the Game&quot;), you agree to be bound by these Terms. If you do not agree, please do not play the Game.</p>
+            <p>Welcome to Dashbound, developed and published by Glitchora Studios! By accessing, downloading, or playing Dashbound (&quot;the Game&quot;), you agree to be bound by these Terms. If you do not agree, please do not play the Game.</p>
 
             <h4>2. Eligibility &amp; Age Requirements</h4>
             <p>You must be at least 13 years of age to play Dashbound. By checking the age confirmation box on the launch screen, you verify that you meet this requirement.</p>
@@ -7067,26 +7250,60 @@
             <br>
             <h3 style="color: #222;">PART 2: PRIVACY POLICY</h3>
 
-            <h4>1. Data We Do NOT Collect</h4>
-            <p>Dashbound is designed to respect your privacy. We do <strong>not</strong> require you to create an account, and we do not collect your personal information such as your name, email address, phone number, or physical location. All game progress (including your High Score, Coins, Diamonds, and Unlocked Skins) is saved <strong>locally</strong> on your device.</p>
+            <h4>1. Introduction</h4>
+            <p>This Privacy Policy applies to the mobile application <strong>Dashbound</strong> (&quot;App&quot;, &quot;Game&quot;), developed and published by <strong>Glitchora Studios</strong> (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;). Dashbound is designed with player privacy first: we do not require accounts, we do not ask for personal information (such as your name, phone number, or physical location), and all game progress is stored locally on your device.</p>
 
-            <h4>2. Third-Party Advertising (Google AdMob)</h4>
-            <p>Dashbound is a free game supported by ads. We use Google AdMob to provide &quot;Rewarded Ads&quot; (e.g., watching a video to double coins or get an extra life). AdMob is a third-party service that may collect and process certain data to provide personalized ads. This data may include:</p>
+            <h4>2. Information We Do NOT Collect</h4>
+            <p>Dashbound does not collect, transmit, or store personally identifiable information (PII) on any external servers. Specifically:</p>
             <ul>
-                <li>Your device's Advertising ID (Android Ad ID)</li>
-                <li>IP address and device information (model, OS version)</li>
-                <li>Usage data (how you interact with the ads)</li>
+                <li>No account creation, email registration, or social media login is required.</li>
+                <li>We do not access or collect your device contacts, microphone, camera, or precise GPS location.</li>
             </ul>
-            <p>For more information, please read the <a href="https://policies.google.com/privacy" target="_blank" style="color: #0066cc;">Google Privacy Policy</a>.</p>
 
-            <h4>3. Uninstalling &amp; Data Deletion</h4>
-            <p>Because your game save data is stored locally on your device, you can delete all your personal game data simply by clearing the app's data in your Android settings or by uninstalling the Game from your phone.</p>
+            <h4>3. Information Stored Locally On Your Device</h4>
+            <p>To provide core game features, Dashbound stores the following gameplay data <strong>locally on your device</strong> using standard Android web storage (LocalStorage):</p>
+            <ul>
+                <li>Highest scores, run distance, and lifetime stats.</li>
+                <li>Coin and Diamond currency balances earned during gameplay.</li>
+                <li>Unlocked character skins, trails, and customizer cosmetics.</li>
+                <li>Audio volume and sound effect preferences.</li>
+                <li>Privacy consent acceptance flag.</li>
+            </ul>
+            <p>This data stays on your device and is deleted if you clear the app cache/data or uninstall the game.</p>
 
-            <h4>4. Contact Us</h4>
-            <p>If you have any questions regarding these Terms or our Privacy practices, please contact Glitchora Studios via our official social media channels.</p>
+            <h4>4. Third-Party Services &amp; Advertising (Google AdMob)</h4>
+            <p>Dashbound displays advertisements to support ongoing game development through <strong>Google AdMob</strong> (a service provided by Google LLC). Google AdMob may collect and process pseudonymous data in accordance with its privacy practices and your consent choices, including:</p>
+            <ul>
+                <li>Google Advertising ID (AD_ID) for ad delivery and frequency capping.</li>
+                <li>Device model, operating system version, and system language.</li>
+                <li>Ad interaction metrics and crash diagnostics.</li>
+            </ul>
+            <p>For more details on how Google processes and protects advertising data, please review:</p>
+            <ul>
+                <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: #0066cc;">Google Privacy Policy</a></li>
+                <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" style="color: #0066cc;">How Google uses information from sites or apps that use our services</a></li>
+                <li><a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: #0066cc;">Google Ads Settings (Opt-Out)</a></li>
+            </ul>
+
+            <h4>5. Children&#39;s Privacy</h4>
+            <p>Dashbound is designed for a general audience aged 13 and older. We do not knowingly collect any personal information from children under the age of 13. If you believe that a child has provided us with personal information, please contact us immediately so that we can take appropriate measures.</p>
+
+            <h4>6. Permissions Requested</h4>
+            <p>The app requests only minimal permissions strictly necessary for its functionality:</p>
+            <ul>
+                <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Required for loading Google AdMob rewarded video ads.</li>
+                <li><strong>AD_ID:</strong> Used by Google AdMob for ad delivery and frequency capping in accordance with your consent choices.</li>
+                <li><strong>VIBRATE:</strong> Used solely for haptic feedback during jumps and obstacle impacts.</li>
+                <li><strong>POST_NOTIFICATIONS:</strong> Optional permission on Android 13+ to notify players about daily reward availability.</li>
+            </ul>
+
+            <h4>7. Contact Us</h4>
+            <p>If you have any questions, feedback, or concerns regarding these Terms or our Privacy Policy, please contact us at:<br>
+            <strong>Developer:</strong> Glitchora Studios<br>
+            <strong>Email:</strong> <a href="mailto:glitchorastudios@gmail.com" style="color: #0066cc;">glitchorastudios@gmail.com</a></p>
 
             <div style="text-align: center; margin-top: 24px; margin-bottom: 8px;">
-              <button class="privacy-reader-back-btn" id="privacyReaderInlineBackBtn" style="padding: 10px 24px; font-size: 14px;">Go Back to Consent</button>
+              <button class="privacy-reader-back-btn" id="privacyReaderInlineBackBtn" style="padding: 10px 24px; font-size: 14px;">Close</button>
             </div>
           </div>
         </div>
@@ -7111,10 +7328,10 @@
 
         <!-- Category Tabs -->
         <div class="guide-tabs" role="tablist">
-          <button class="guide-tab active" data-tab="controls" id="guideTabControls">🎮 CONTROLS</button>
-          <button class="guide-tab" data-tab="hazards" id="guideTabHazards">⚠️ HAZARDS</button>
-          <button class="guide-tab" data-tab="pickups" id="guideTabPickups">✨ PICKUPS</button>
-          <button class="guide-tab" data-tab="tips" id="guideTabTips">💡 PRO TIPS</button>
+          <button type="button" class="guide-tab active" data-tab="controls" id="guideTabControls">🎮 CONTROLS</button>
+          <button type="button" class="guide-tab" data-tab="hazards" id="guideTabHazards">⚠️ HAZARDS</button>
+          <button type="button" class="guide-tab" data-tab="pickups" id="guideTabPickups">✨ PICKUPS</button>
+          <button type="button" class="guide-tab" data-tab="tips" id="guideTabTips">💡 PRO TIPS</button>
         </div>
 
         <!-- TAB 1: CONTROLS & JUMP MECHANICS -->
@@ -7580,7 +7797,8 @@
         this.currentBpm = 118;
         this.currentStep = 0; // 0 to 63 (4 bars of 16th notes)
         this.nextNoteTime = 0;
-        this.scheduleAheadTime = 0.12; // 120ms lookahead
+        this.scheduleAheadTime = 0.15; // 150ms lookahead
+        this.schedulerIntervalMs = 70; // 70ms timer (~14 ticks/sec)
 
         // Global user interaction listener to safely unlock Web Audio API autoplay
         const unlockAudio = () => {
@@ -7591,6 +7809,14 @@
         ['touchstart', 'touchend', 'mousedown', 'keydown'].forEach(evt => {
           window.addEventListener(evt, unlockAudio, { passive: true });
         });
+      }
+      _autoDisconnect(sourceNode, ...extraNodes) {
+        sourceNode.onended = () => {
+          try { sourceNode.disconnect(); } catch (e) {}
+          for (let i = 0; i < extraNodes.length; i++) {
+            try { extraNodes[i].disconnect(); } catch (e) {}
+          }
+        };
       }
       init() {
         if (!this.ctx) {
@@ -7624,6 +7850,7 @@
           gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
+          this._autoDisconnect(osc, gain);
           osc.start(now);
           osc.stop(now + duration);
         } catch (e) {}
@@ -7674,6 +7901,7 @@
           noiseSource.connect(filter);
           filter.connect(noiseGain);
           noiseGain.connect(this.ctx.destination);
+          this._autoDisconnect(noiseSource, filter, noiseGain);
 
           noiseSource.start(now);
           noiseSource.stop(now + duration);
@@ -7692,6 +7920,7 @@
 
           osc.connect(oscGain);
           oscGain.connect(this.ctx.destination);
+          this._autoDisconnect(osc, oscGain);
 
           osc.start(now);
           osc.stop(now + duration);
@@ -7699,12 +7928,27 @@
           this.playTone(320, 720, 'sine', 0.18, 0.2);
         }
       }
-      coin() {
+      coin(streak = 0) {
         const now = performance.now();
-        if (now - this.lastCoinTime < 45) return; // Prevent speaker crackle by debouncing simultaneous coin sounds
+        if (now - this.lastCoinTime < 30) return; // Prevent speaker crackle by debouncing simultaneous coin sounds
         this.lastCoinTime = now;
         this.init();
-        this.playTone(980, 1320, 'sine', 0.14, 0.22);
+        // Musical semitone pitch-ladder up to +12 semitones (one full octave ascension)
+        const pitchMultiplier = Math.pow(1.05946, Math.min(12, streak || 0));
+        const startFreq = 980 * pitchMultiplier;
+        const endFreq = 1320 * pitchMultiplier;
+        this.playTone(startFreq, endFreq, 'sine', 0.13, 0.22);
+      }
+      nearMiss() {
+        this.init();
+        if (this.muted || !this.ctx) return;
+        this.duckMusic(0.35, 0.28);
+        this.playTone(620, 1380, 'triangle', 0.15, 0.24);
+        setTimeout(() => {
+          if (!this.muted && this.ctx) {
+            this.playTone(1380, 2080, 'sine', 0.16, 0.22);
+          }
+        }, 45);
       }
       hurt() {
         const now = performance.now();
@@ -7790,6 +8034,7 @@
           gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
+          this._autoDisconnect(osc, gain);
           osc.start(now);
           osc.stop(now + 1.15);
           // Ominous sub-bass rumble
@@ -7802,6 +8047,7 @@
           subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
           sub.connect(subGain);
           subGain.connect(this.ctx.destination);
+          this._autoDisconnect(sub, subGain);
           sub.start(now);
           sub.stop(now + 1.15);
         } catch (e) {}
@@ -7822,6 +8068,7 @@
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
+          this._autoDisconnect(osc, gain);
           osc.start(now);
           osc.stop(now + 0.48);
           // High-impact metallic clang
@@ -7903,6 +8150,7 @@
           osc.connect(filter);
           filter.connect(gain);
           gain.connect(this.ctx.destination);
+          this._autoDisconnect(osc, filter, gain);
 
           osc.start(now);
           osc.stop(now + 0.34);
@@ -7940,6 +8188,7 @@
           osc.connect(filter);
           filter.connect(gain);
           gain.connect(this.ctx.destination);
+          this._autoDisconnect(osc, filter, gain);
 
           osc.start(now);
           osc.stop(now + 1.4);
@@ -7993,6 +8242,7 @@
           crackSrc.connect(crackFilter);
           crackFilter.connect(crackGain);
           crackGain.connect(crackMasterGain);
+          this._autoDisconnect(crackSrc, crackFilter, crackGain);
           crackSrc.start(now);
 
           // -----------------------------------------------------------------
@@ -8010,6 +8260,7 @@
 
           punchOsc.connect(punchGain);
           punchGain.connect(crackMasterGain);
+          this._autoDisconnect(punchOsc, punchGain);
           punchOsc.start(now);
           punchOsc.stop(now + 0.18);
 
@@ -8046,6 +8297,7 @@
             echoSrc.connect(echoFilter);
             echoFilter.connect(echoGain);
             echoGain.connect(crackMasterGain);
+            this._autoDisconnect(echoSrc, echoFilter, echoGain);
             echoSrc.start(now + delay);
           }
 
@@ -8103,12 +8355,14 @@
           subOsc.connect(subFilter);
           subFilter.connect(subGain);
           subGain.connect(crackMasterGain);
+          this._autoDisconnect(subOsc, subFilter, subGain);
           subOsc.start(now);
           subOsc.stop(now + rumbleDuration);
 
           rumbleSrc.connect(rumbleFilter);
           rumbleFilter.connect(rumbleGain);
           rumbleGain.connect(crackMasterGain);
+          this._autoDisconnect(rumbleSrc, rumbleFilter, rumbleGain, crackMasterGain);
           rumbleSrc.start(now);
         } catch (e) {
           console.warn('Thunder crack synthesis error:', e);
@@ -8141,6 +8395,7 @@
           osc.connect(filter);
           filter.connect(gain);
           gain.connect(this.ctx.destination);
+          this._autoDisconnect(osc, filter, gain);
 
           osc.start(now);
           osc.stop(now + 1.18);
@@ -8148,6 +8403,11 @@
       }
       createNoiseBuffer(duration = 3.5) {
         if (!this.ctx) return null;
+        if (!this._cachedNoiseBuffers) this._cachedNoiseBuffers = {};
+        const key = duration.toFixed(1);
+        if (this._cachedNoiseBuffers[key]) {
+          return this._cachedNoiseBuffers[key];
+        }
         const sampleRate = this.ctx.sampleRate || 44100;
         const bufferSize = Math.floor(sampleRate * duration);
         const buffer = this.ctx.createBuffer(1, bufferSize, sampleRate);
@@ -8166,11 +8426,17 @@
           data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
           b6 = white * 0.115926;
         }
+        this._cachedNoiseBuffers[key] = buffer;
         return buffer;
       }
 
       createRainBuffer(duration = 3.2) {
         if (!this.ctx) return null;
+        if (!this._cachedRainBuffers) this._cachedRainBuffers = {};
+        const key = duration.toFixed(1);
+        if (this._cachedRainBuffers[key]) {
+          return this._cachedRainBuffers[key];
+        }
         const sampleRate = this.ctx.sampleRate || 44100;
         const bufferSize = Math.floor(sampleRate * duration);
         const buffer = this.ctx.createBuffer(1, bufferSize, sampleRate);
@@ -8213,6 +8479,7 @@
           else if (data[i] < -0.95) data[i] = -0.95;
         }
 
+        this._cachedRainBuffers[key] = buffer;
         return buffer;
       }
 
@@ -8368,13 +8635,39 @@
       }
 
       setWeatherAmbience(weatherType, intensity = 1.0) {
-        this.currentWeatherType = weatherType || 'clear';
-        this.currentWeatherIntensity = Math.max(0, Math.min(1.0, intensity));
+        const type = weatherType || 'clear';
+        const roundedIntensity = Math.round(Math.max(0, Math.min(1.0, intensity)) * 20) / 20; // 0.05 step
+        // CPU Throttling: avoid redundant WebAudio parameter updates if state has not significantly changed
+        if (this.currentWeatherType === type && Math.abs((this.currentWeatherIntensity || 0) - roundedIntensity) < 0.04) {
+          return;
+        }
+        this.currentWeatherType = type;
+        this.currentWeatherIntensity = roundedIntensity;
         if (!this.ctx) return;
         if (!this.weatherLoopsInitialized && this.ctx.state === 'running') {
           this.initWeatherLoops();
         }
         this.updateWeatherLoops();
+      }
+
+      suspend() {
+        if (this.bgmPlaying && !this.bgmPaused) {
+          this.pauseBGM();
+          this.wasPlayingBeforeSuspend = true;
+        }
+        if (this.ctx && this.ctx.state === 'running') {
+          this.ctx.suspend().catch(() => {});
+        }
+      }
+
+      resume() {
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        if (this.wasPlayingBeforeSuspend) {
+          this.wasPlayingBeforeSuspend = false;
+          this.resumeBGM();
+        }
       }
 
       updateWeatherLoops() {
@@ -8475,7 +8768,7 @@
         if (this.bgmInterval) {
           clearInterval(this.bgmInterval);
         }
-        this.bgmInterval = setInterval(() => this.schedulerTick(), 25);
+        this.bgmInterval = setInterval(() => this.schedulerTick(), this.schedulerIntervalMs);
       }
 
       pauseBGM() {
@@ -8504,7 +8797,7 @@
         if (this.bgmInterval) {
           clearInterval(this.bgmInterval);
         }
-        this.bgmInterval = setInterval(() => this.schedulerTick(), 25);
+        this.bgmInterval = setInterval(() => this.schedulerTick(), this.schedulerIntervalMs);
       }
 
       stopBGM() {
@@ -8658,6 +8951,7 @@
             osc.connect(filter);
             filter.connect(gain);
             gain.connect(this.stemAGain);
+            this._autoDisconnect(osc, filter, gain);
 
             osc.start(time);
             osc.stop(time + duration);
@@ -8687,6 +8981,7 @@
           osc.connect(filter);
           filter.connect(gain);
           gain.connect(this.stemBGain);
+          this._autoDisconnect(osc, filter, gain);
 
           osc.start(time);
           osc.stop(time + duration);
@@ -8709,6 +9004,7 @@
 
           osc.connect(gain);
           gain.connect(this.stemCGain);
+          this._autoDisconnect(osc, gain);
 
           osc.start(time);
           osc.stop(time + 0.35);
@@ -8734,6 +9030,7 @@
           noiseSrc.connect(noiseFilter);
           noiseFilter.connect(noiseGain);
           noiseGain.connect(this.stemCGain);
+          this._autoDisconnect(noiseSrc, noiseFilter, noiseGain);
 
           noiseSrc.start(time);
           noiseSrc.stop(time + 0.16);
@@ -8750,6 +9047,7 @@
 
           bodyOsc.connect(bodyGain);
           bodyGain.connect(this.stemCGain);
+          this._autoDisconnect(bodyOsc, bodyGain);
 
           bodyOsc.start(time);
           bodyOsc.stop(time + 0.1);
@@ -8774,6 +9072,7 @@
           noiseSrc.connect(filter);
           filter.connect(gain);
           gain.connect(this.stemCGain);
+          this._autoDisconnect(noiseSrc, filter, gain);
 
           noiseSrc.start(time);
           noiseSrc.stop(time + 0.04);
@@ -8796,15 +9095,216 @@
 
     const audio = new AudioEngine();
 
+    // =========================================================================
+    // DEDICATED ADMANAGER CLASS
+    // Centralizes AdMob logic, handling pre-loading, error state fallbacks,
+    // and user interaction callbacks to ensure ads are always ready for
+    // rewarded revivals without blocking gameplay.
+    // =========================================================================
+    class AdManagerClass {
+      constructor() {
+        this.activeTimer = null;
+        this.currentAdType = null;
+        this.isAdActive = false;
+        this.isRequesting = false;
+        this.adModal = null;
+        this.titleEl = null;
+        this.subEl = null;
+        this.badgeEl = null;
+        this.countdownEl = null;
+      }
+
+      init() {
+        this.adModal = document.getElementById('adModal');
+        this.titleEl = document.getElementById('adTitle');
+        this.subEl = document.getElementById('adSub');
+        this.badgeEl = document.getElementById('adBadge');
+        this.countdownEl = document.getElementById('adCountdown');
+
+        const cancelBtn = document.getElementById('adCancelBtn');
+        if (cancelBtn) {
+          cancelBtn.onclick = (e) => {
+            if (e && e.stopPropagation) e.stopPropagation();
+            this.cancelActiveAd();
+          };
+        }
+        const closeTopBtn = document.getElementById('adModalCloseTopBtn');
+        if (closeTopBtn) {
+          closeTopBtn.onclick = (e) => {
+            if (e && e.stopPropagation) e.stopPropagation();
+            this.cancelActiveAd();
+          };
+        }
+
+        // Proactive early preload on native bridge
+        this.preload();
+      }
+
+      preload() {
+        if (typeof Android !== 'undefined' && Android.preloadAd) {
+          try {
+            Android.preloadAd();
+          } catch (e) {
+            console.warn('[AdManager] Native preload error:', e);
+          }
+        }
+      }
+
+      isReady() {
+        if (typeof Android !== 'undefined' && Android.isAdReady) {
+          try {
+            return Android.isAdReady();
+          } catch (e) {
+            return false;
+          }
+        }
+        return false;
+      }
+
+      showRewardedAd(type) {
+        if (this.isAdActive || this.isRequesting) {
+          return;
+        }
+        this.currentAdType = type;
+        this.isRequesting = true;
+        if (window.game && typeof window.game.setAdButtonsBusy === 'function') {
+          window.game.setAdButtonsBusy(true);
+        }
+
+        if (typeof Android !== 'undefined' && Android.showRewardedAd) {
+          try {
+            Android.showRewardedAd(type);
+          } catch (e) {
+            console.warn('[AdManager] Native showRewardedAd error:', e);
+            this.handleUnavailable(type, 'Ad unavailable — check your internet connection');
+          }
+        } else {
+          this.handleUnavailable(type, 'Ad unavailable — check your internet connection');
+        }
+      }
+
+      handleShow(type) {
+        this.isAdActive = true;
+        this.isRequesting = false;
+        console.log(`[AdManager] Ad presented for: ${type}`);
+        if (window.game) {
+          window.game.lastFrameTime = 0;
+        }
+        if (typeof audio !== 'undefined' && audio && audio.suspend) {
+          audio.suspend();
+        }
+      }
+
+      handleReward(type) {
+        this.closeModal();
+        this.isAdActive = false;
+        this.isRequesting = false;
+        if (typeof audio !== 'undefined' && audio && audio.resume) {
+          audio.resume();
+        }
+        if (window.game) {
+          window.game.lastFrameTime = 0;
+          if (window.game.handleAdReward) {
+            window.game.handleAdReward(type);
+          }
+          if (typeof window.game.setAdButtonsBusy === 'function') {
+            window.game.setAdButtonsBusy(false);
+          }
+        }
+        this.currentAdType = null;
+        this.preload();
+      }
+
+      handleDismissed(type) {
+        this.closeModal();
+        this.isAdActive = false;
+        this.isRequesting = false;
+        if (typeof audio !== 'undefined' && audio && audio.resume) {
+          audio.resume();
+        }
+        if (window.game) {
+          window.game.lastFrameTime = 0;
+          if (typeof window.game.setAdButtonsBusy === 'function') {
+            window.game.setAdButtonsBusy(false);
+          }
+          if (window.game.showToast) {
+            window.game.showToast('Ad closed early. Watch full ad to claim reward!');
+          }
+        }
+        this.currentAdType = null;
+        this.preload();
+      }
+
+      handleUnavailable(type, message) {
+        this.closeModal();
+        this.isAdActive = false;
+        this.isRequesting = false;
+        if (typeof audio !== 'undefined' && audio && audio.resume) {
+          audio.resume();
+        }
+        if (window.game) {
+          window.game.lastFrameTime = 0;
+          if (typeof window.game.setAdButtonsBusy === 'function') {
+            window.game.setAdButtonsBusy(false);
+          }
+          if (window.game.showToast) {
+            window.game.showToast(message || 'Ad unavailable — check your internet connection');
+          }
+        }
+        this.currentAdType = null;
+        this.preload();
+      }
+
+      handleFallback(type, message) {
+        // Never grant unverified free rewards when offline or when ad delivery fails
+        this.handleUnavailable(type, message || 'Ad unavailable — check your internet connection');
+      }
+
+      cancelActiveAd() {
+        this.clearTimer();
+        this.closeModal();
+        this.isAdActive = false;
+        this.isRequesting = false;
+        if (window.game) {
+          if (typeof window.game.setAdButtonsBusy === 'function') {
+            window.game.setAdButtonsBusy(false);
+          }
+          if (window.game.showToast) {
+            window.game.showToast('Reward cancelled.');
+          }
+        }
+        this.currentAdType = null;
+        this.preload();
+      }
+
+      clearTimer() {
+        if (this.activeTimer) {
+          clearInterval(this.activeTimer);
+          this.activeTimer = null;
+        }
+      }
+
+      closeModal() {
+        this.clearTimer();
+        if (this.adModal) {
+          this.adModal.classList.remove('active');
+        }
+      }
+    }
+
+    const AdManager = new AdManagerClass();
+    window.AdManager = AdManager;
+
     // 2. Android Bridge Wrapper
     const AndroidBridge = {
       showRewardedAd: function(type) {
-        if (typeof Android !== 'undefined' && Android.showRewardedAd) {
-          Android.showRewardedAd(type);
-        } else {
-          // In-browser or fallback testing mode
-          game.runSimulatedAd(type);
-        }
+        AdManager.showRewardedAd(type);
+      },
+      preloadAd: function() {
+        AdManager.preload();
+      },
+      isAdReady: function() {
+        return AdManager.isReady();
       },
       exitApp: function() {
         if (typeof Android !== 'undefined' && Android.exitApp) {
@@ -8950,6 +9450,11 @@
           console.log('[Notification Sim] Cancelled all pending notifications');
         }
       },
+      requestMemoryCleanup: function() {
+        if (typeof Android !== 'undefined' && Android.requestMemoryCleanup) {
+          Android.requestMemoryCleanup();
+        }
+      },
       getTotalRamMb: function() {
         try {
           if (typeof Android !== 'undefined' && Android.getTotalRamMb) {
@@ -8966,28 +9471,44 @@
         } catch (e) {}
         return false;
       },
-      onAdReward: function(type) {
-        if (window.game && window.game.handleAdReward) {
-          window.game.handleAdReward(type);
+      isPrivacyOptionsRequired: function() {
+        try {
+          if (typeof Android !== 'undefined' && Android.isPrivacyOptionsRequired) {
+            return !!Android.isPrivacyOptionsRequired();
+          }
+        } catch (e) {}
+        return false;
+      },
+      showPrivacyOptionsForm: function() {
+        try {
+          if (typeof Android !== 'undefined' && Android.showPrivacyOptionsForm) {
+            Android.showPrivacyOptionsForm();
+          }
+        } catch (e) {}
+      },
+      onPrivacyOptionsUpdated: function(required) {
+        const adPrivacyBtn = document.getElementById('settingsAdPrivacyBtn');
+        if (adPrivacyBtn) {
+          adPrivacyBtn.style.display = required ? 'inline-flex' : 'none';
         }
+      },
+      onAdShowed: function(type) {
+        AdManager.handleShow(type);
+      },
+      onAdReward: function(type) {
+        AdManager.handleReward(type);
       },
       onAdDismissed: function(type) {
-        if (window.game && window.game.showToast) {
-          window.game.showToast('Ad closed early. Watch full ad to revive!');
-        }
+        AdManager.handleDismissed(type);
       },
-      onAdFallback: function(type) {
-        if (window.game && window.game.runSimulatedAd) {
-          window.game.runSimulatedAd(type, true);
-        }
+      onAdUnavailable: function(type, message) {
+        AdManager.handleUnavailable(type, message);
       },
-      onAdFailed: function(type) {
-        // Rather than failing and blocking the user, trigger fallback so they can revive!
-        if (window.game && window.game.runSimulatedAd) {
-          window.game.runSimulatedAd(type, true);
-        } else if (window.game && window.game.handleAdFailed) {
-          window.game.handleAdFailed(type);
-        }
+      onAdFallback: function(type, message) {
+        AdManager.handleFallback(type, message);
+      },
+      onAdFailed: function(type, message) {
+        AdManager.handleUnavailable(type, message);
       }
     };
     window.AndroidBridge = AndroidBridge;
@@ -9203,7 +9724,7 @@
               outerStart: [239, 68, 68],       // glowing ruby cinder
               outerEnd: [127, 29, 29]          // cooled obsidian ash
             };
-          } else if (biomeId === 'cyberpunk') {
+          } else if (biomeId === 'cyber') {
             return {
               innerStart: [255, 255, 255],     // neon burst highlight
               innerEnd: [236, 72, 153],        // synthwave magenta
@@ -9241,24 +9762,28 @@
           const testCanvas = document.createElement('canvas');
           const gl = testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
           if (gl) {
-            const ext = gl.getExtension('WEBGL_debug_renderer_info');
-            if (ext) {
-              const renderer = (gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '').toLowerCase();
-              if (
-                renderer.includes('mali-4') ||
-                renderer.includes('mali-t') ||
-                renderer.includes('mali-g31') ||
-                renderer.includes('mali-g51') ||
-                renderer.includes('mali-g52') ||
-                renderer.includes('adreno (tm) 3') ||
-                renderer.includes('adreno (tm) 504') ||
-                renderer.includes('adreno (tm) 505') ||
-                renderer.includes('adreno (tm) 506') ||
-                renderer.includes('powervr') ||
-                renderer.includes('swiftshader')
-              ) {
-                return true;
+            try {
+              const ext = gl.getExtension('WEBGL_debug_renderer_info');
+              if (ext) {
+                const renderer = (gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '').toLowerCase();
+                if (
+                  renderer.includes('mali-4') ||
+                  renderer.includes('mali-t') ||
+                  renderer.includes('mali-g31') ||
+                  renderer.includes('mali-g51') ||
+                  renderer.includes('mali-g52') ||
+                  renderer.includes('adreno (tm) 3') ||
+                  renderer.includes('adreno (tm) 504') ||
+                  renderer.includes('adreno (tm) 505') ||
+                  renderer.includes('adreno (tm) 506') ||
+                  renderer.includes('powervr') ||
+                  renderer.includes('swiftshader')
+                ) {
+                  return true;
+                }
               }
+            } finally {
+              gl.getExtension('WEBGL_lose_context')?.loseContext();
             }
           }
         } catch (e) {
@@ -9654,12 +10179,6 @@
             ctx.fill();
           }
           ctx.restore();
-        }
-      }
-
-      clear() {
-        for (let i = 0; i < this.poolSize; i++) {
-          this.pool[i].active = false;
         }
       }
     }
@@ -11762,7 +12281,6 @@
         this._lastSkinSwitchTime = now;
         if (!this.skins || this.skins.length === 0) return;
         audio.click();
-        AndroidBridge.vibrate(15);
         this.currentSkinIndex = (this.currentSkinIndex + 1) % this.skins.length;
         this.previewSkinId = this.skins[this.currentSkinIndex].id;
         this.triggerSkinChangeAnimation('next');
@@ -11775,7 +12293,6 @@
         this._lastSkinSwitchTime = now;
         if (!this.skins || this.skins.length === 0) return;
         audio.click();
-        AndroidBridge.vibrate(15);
         this.currentSkinIndex = (this.currentSkinIndex - 1 + this.skins.length) % this.skins.length;
         this.previewSkinId = this.skins[this.currentSkinIndex].id;
         this.triggerSkinChangeAnimation('prev');
@@ -13399,8 +13916,8 @@
         }
 
         // Apply jump & physics
-        g.jumpForce = -12.0 * this.getJumpForceMultiplier();
-        g.gravity = 0.54 * this.getGravityMultiplier();
+        g.jumpForce = -12.75 * this.getJumpForceMultiplier();
+        g.gravity = 0.61 * this.getGravityMultiplier();
 
         // Apply magnet duration upgrade + skin bonus
         if (g.upgradeManager) {
@@ -13867,6 +14384,10 @@
         audio.click();
         this.isOpen = true;
         this.renderUI();
+        const adPrivacyBtn = document.getElementById('settingsAdPrivacyBtn');
+        if (adPrivacyBtn && typeof AndroidBridge !== 'undefined' && AndroidBridge.isPrivacyOptionsRequired) {
+          adPrivacyBtn.style.display = AndroidBridge.isPrivacyOptionsRequired() ? 'inline-flex' : 'none';
+        }
         if (this.modal) {
           this.modal.classList.add('active');
         }
@@ -14539,12 +15060,82 @@
       }
     }
 
+    // 6.7 AAA Floating Combat & Score Text System
+    class FloatingTextManager {
+      constructor(game) {
+        this.game = game;
+        this.texts = [];
+      }
+      spawn(x, y, text, color = '#FDE047', size = 16, stroke = '#000000', scale = 1.35) {
+        this.texts.push({
+          x,
+          y,
+          text,
+          color,
+          size,
+          stroke,
+          scale,
+          targetScale: 1.0,
+          alpha: 1.0,
+          vy: -2.2,
+          vx: (Math.random() - 0.5) * 1.0,
+          life: 1.0
+        });
+      }
+      update() {
+        for (let i = this.texts.length - 1; i >= 0; i--) {
+          const t = this.texts[i];
+          t.x += t.vx;
+          t.y += t.vy;
+          t.vy *= 0.95;
+          t.life -= 0.026;
+          t.alpha = Math.max(0, t.life);
+          t.scale += (t.targetScale - t.scale) * 0.22;
+          if (t.life <= 0) {
+            this.texts.splice(i, 1);
+          }
+        }
+      }
+      draw(ctx) {
+        if (this.texts.length === 0) return;
+        ctx.save();
+        for (const t of this.texts) {
+          ctx.save();
+          ctx.globalAlpha = t.alpha;
+          ctx.translate(t.x, t.y);
+          ctx.scale(t.scale, t.scale);
+          ctx.font = `900 ${t.size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.strokeStyle = t.stroke;
+          ctx.lineWidth = 3.5;
+          ctx.lineJoin = 'round';
+          ctx.strokeText(t.text, 0, 0);
+          ctx.fillStyle = t.color;
+          ctx.fillText(t.text, 0, 0);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+      clear() {
+        this.texts = [];
+      }
+    }
+
     // 7. Main Dashbound Game Class
     class DashboundGame {
       constructor() {
         this.canvas = document.getElementById('gameCanvas');
         this.ctx = this.canvas.getContext('2d', { alpha: false });
         this.state = 'SPLASH'; // SPLASH, MENU, PLAYING, PAUSED, GAMEOVER
+
+        // AAA Combat & Feedback Systems
+        this.floatingTexts = new FloatingTextManager(this);
+        this.nearMissCount = 0;
+        this.coinStreak = 0;
+        this.maxCoinStreak = 0;
+        this.lastCoinPickupTime = 0;
+        this.bulletTimeTimer = 0;
 
         // Initialize Off-Screen Sprite Cacher during SPLASH screen state
         this.offscreenCacher = new OffscreenCacher();
@@ -14605,8 +15196,8 @@
         // Physics & World
         this.baseSpeed = 6.0;
         this.gameSpeed = 6.0;
-        this.gravity = 0.54;
-        this.jumpForce = -12.0;
+        this.gravity = 0.61;
+        this.jumpForce = -12.75;
 
         // Player
         this.defaultPlayerX = 120;
@@ -14714,6 +15305,13 @@
         this.stars = [];
         this.sun = { x: 0, y: 0, radius: 45 };
         this.lastBiomeId = 'meadow';
+        this.currentBlendedBiome = null;
+        this._lastBlendedBiomeDist = -1;
+        this._skyGradCache = null;
+        this._skyGradKey = '';
+        this._auroraGradCache = null;
+        this._auroraGradKey = '';
+        this.hudCache = {};
 
         // Ad Simulation state
         this.activeAdTimer = null;
@@ -14855,11 +15453,18 @@
           };
         }
 
-        // Privacy Policy & Terms Reader Modal Wireup
+        // Ensure Privacy Policy & Terms Reader listeners are active
+        this.initPrivacyReader();
+      }
+
+      initPrivacyReader() {
         const privacyReaderModal = document.getElementById('privacyReaderModal');
         const openPrivacyLink = document.getElementById('openPrivacyReaderLink');
+        const settingsPrivacyBtn = document.getElementById('settingsPrivacyBtn');
+        const settingsAdPrivacyBtn = document.getElementById('settingsAdPrivacyBtn');
         const privacyCloseBtn = document.getElementById('privacyReaderCloseBtn');
         const privacyBackBtn = document.getElementById('privacyReaderBackBtn');
+        const privacyInlineBackBtn = document.getElementById('privacyReaderInlineBackBtn');
 
         const openPrivacyReader = (e) => {
           if (e) {
@@ -14890,13 +15495,26 @@
         if (openPrivacyLink) {
           openPrivacyLink.onclick = openPrivacyReader;
         }
+        if (settingsPrivacyBtn) {
+          settingsPrivacyBtn.onclick = openPrivacyReader;
+        }
+        if (settingsAdPrivacyBtn) {
+          settingsAdPrivacyBtn.style.display = AndroidBridge.isPrivacyOptionsRequired() ? 'inline-flex' : 'none';
+          settingsAdPrivacyBtn.onclick = (e) => {
+            if (e) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            audio.click();
+            AndroidBridge.showPrivacyOptionsForm();
+          };
+        }
         if (privacyCloseBtn) {
           privacyCloseBtn.onclick = closePrivacyReader;
         }
         if (privacyBackBtn) {
           privacyBackBtn.onclick = closePrivacyReader;
         }
-        const privacyInlineBackBtn = document.getElementById('privacyReaderInlineBackBtn');
         if (privacyInlineBackBtn) {
           privacyInlineBackBtn.onclick = closePrivacyReader;
         }
@@ -14935,11 +15553,15 @@
       }
 
       initDOM() {
+        this.hudCache = {};
         this.scoreEl = document.getElementById('scoreText');
         this.coinsEl = document.getElementById('coinsText');
         this.distEl = document.getElementById('distText');
         this.highDistEl = document.getElementById('highDistText');
+        this.menuHighDistEl = document.getElementById('menuHighDist');
+        this.menuHighScoreEl = document.getElementById('menuHighScore');
         this.heartsBox = document.getElementById('heartsBox');
+        this.heartEls = this.heartsBox ? Array.from(this.heartsBox.children) : [];
         this.pauseBtn = document.getElementById('pauseBtn');
 
         // HUD Container, Bar & Breathing Stat Elements
@@ -14978,6 +15600,9 @@
         this.isStreakModalOpen = false;
         this.isExitModalOpen = false;
         this.isTutorialOpen = false;
+
+        // Initialize Centralized AdManager subsystem
+        AdManager.init();
 
         // Power-Up & Mission HUD Elements
         this.fastStartHud = document.getElementById('fastStartHud');
@@ -15048,8 +15673,17 @@
           audio.click();
           guideTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === tabName));
           Object.keys(guidePanels).forEach(key => {
-            if (guidePanels[key]) guidePanels[key].classList.toggle('active', key === tabName);
+            const panel = guidePanels[key];
+            if (panel) {
+              const isActive = (key === tabName);
+              panel.classList.toggle('active', isActive);
+              if (isActive) {
+                panel.scrollTop = 0;
+              }
+            }
           });
+          const infoCardEl = document.getElementById('infoCard');
+          if (infoCardEl) infoCardEl.scrollTop = 0;
         };
         guideTabs.forEach(tab => {
           tab.onclick = (e) => {
@@ -15143,6 +15777,13 @@
         const infoCard = document.getElementById('infoCard');
         if (infoCard) {
           infoCard.onclick = (e) => e.stopPropagation();
+          // Desktop/web wheel scrolling support for mouse wheel & trackpad
+          infoCard.addEventListener('wheel', (e) => {
+            const activePanel = document.querySelector('.guide-tab-panel.active');
+            if (activePanel && !activePanel.contains(e.target)) {
+              activePanel.scrollTop += e.deltaY;
+            }
+          }, { passive: true });
         }
 
         // Streak Modal Open & Close Handlers
@@ -15534,15 +16175,18 @@
           );
         };
 
-        // Game Over Rewarded Ad Actions
+        // Wire Privacy Policy & Manage Ad Privacy buttons for ALL sessions (including returning players)
+        this.initPrivacyReader();
+
+        // Game Over Rewarded Ad Actions (with in-flight request lock)
         document.getElementById('adContinueBtn').onclick = () => {
-          if (this.reviveUsed) return;
+          if (this.reviveUsed || AdManager.isRequesting || AdManager.isAdActive) return;
           audio.click();
           AndroidBridge.showRewardedAd('continue');
         };
 
         document.getElementById('adDoubleCoinsBtn').onclick = () => {
-          if (this.doubleCoinsUsed) return;
+          if (this.doubleCoinsUsed || AdManager.isRequesting || AdManager.isAdActive) return;
           audio.click();
           AndroidBridge.showRewardedAd('doubleCoins');
         };
@@ -15674,19 +16318,22 @@
         }
         setHSToggleMode(this.hsToggleMode, false);
 
-        // App lifecycle listeners: pause active game & schedule reminders when app is put in background
+        // App lifecycle listeners: pause active game & suspend audio when app is put in background
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'hidden') {
+          if (document.hidden || document.visibilityState === 'hidden') {
             if (this.state === 'PLAYING') {
               this.pauseGame();
             }
-            this.scheduleAppExitReminders();
-          } else if (document.visibilityState === 'visible') {
-            AndroidBridge.cancelAllNotifications();
-            if (audio.ctx && audio.ctx.state === 'suspended') {
-              audio.ctx.resume();
+            if (audio) {
+              audio.suspend();
             }
-            audio.init();
+            this.trimMemory(true);
+            this.scheduleAppExitReminders();
+          } else if (!document.hidden || document.visibilityState === 'visible') {
+            AndroidBridge.cancelAllNotifications();
+            if (audio) {
+              audio.resume();
+            }
           }
         });
 
@@ -15694,6 +16341,10 @@
           if (this.state === 'PLAYING') {
             this.pauseGame();
           }
+          if (audio) {
+            audio.suspend();
+          }
+          this.trimMemory(true);
           this.scheduleAppExitReminders();
         });
       }
@@ -15756,28 +16407,31 @@
         this.scaleY = 1.0;
         this.coordScale = 1.0;
 
-        // Integer Scaling in landscape mode / capped DPR for pixel-perfect clarity
+        // Strict DPR Clamping for battery optimization (clamp to max 1.5 - 2.0, never 3x or 4x)
         const rawDpr = window.devicePixelRatio || 1;
         const currentPerfMode = (this.settingsManager) ? this.settingsManager.get('performanceMode') : 'HIGH';
         const forceLowRes = this.forceLowDpr || this.isThermalThrottled || currentPerfMode === 'ULTRA-LOW';
 
+        // Clamp DPR to max 1.5 (or 2.0 on HIGH) to prevent catastrophic 3x/4x GPU fillrate battery drain
+        const maxDpr = (currentPerfMode === 'HIGH') ? 2.0 : 1.5;
         if (forceLowRes) {
-          // Dynamic Resolution Scaling & Battery Saver: clamp DPR to 1.0 to drop fillrate load by up to 75%
+          // Dynamic Resolution Scaling & Battery Saver: clamp DPR to 1.0
           this.integerScale = 1;
-          this.dpr = 1;
-        } else if (isLandscape) {
-          // Snap DPR to exact integer scale (minimum 1, capped at 3 to prevent GPU memory exhaustion)
-          this.integerScale = Math.max(1, Math.min(3, Math.round(rawDpr)));
-          this.dpr = this.integerScale;
+          this.dpr = 1.0;
         } else {
-          // In portrait fake-rotation mode, preserve capped baseline DPR
-          this.dpr = Math.min(rawDpr, 2.0);
-          this.integerScale = Math.round(this.dpr);
+          this.dpr = Math.min(rawDpr, maxDpr);
+          this.integerScale = (isLandscape) ? Math.min(Math.max(1, Math.round(rawDpr)), maxDpr) : Math.min(this.dpr, maxDpr);
         }
 
         this.canvas.width = Math.round(this.width * this.dpr);
         this.canvas.height = Math.round(this.height * this.dpr);
         this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
+        // Invalidate cached full-screen background gradients on resize
+        this._skyGradCache = null;
+        this._skyGradKey = '';
+        this._auroraGradCache = null;
+        this._auroraGradKey = '';
 
         // Enforce nearest-neighbor pixelated rendering to eliminate sub-pixel blurring
         this.ctx.imageSmoothingEnabled = false;
@@ -16035,7 +16689,9 @@
         const { currentBiome, nextBiome, t } = this.getProgressionState();
         if (t <= 0) return currentBiome;
 
+        const blendStep = Math.round(t * 20); // Quantized to 0.05 transition steps
         return {
+          _blendKey: `${currentBiome.id}>${nextBiome.id}:${blendStep}`,
           id: t < 0.5 ? currentBiome.id : nextBiome.id,
           name: t < 0.5 ? currentBiome.name : nextBiome.name,
           icon: t < 0.5 ? currentBiome.icon : nextBiome.icon,
@@ -16119,8 +16775,11 @@
         // Fade ambient weather loops out during non-gameplay screens, or restore when playing
         if (screen !== 'PLAYING') {
           audio.setWeatherAmbience('clear', 0);
-        } else if (this.weatherManager) {
-          audio.setWeatherAmbience(this.weatherManager.currentWeather, this.weatherManager.intensity);
+        } else {
+          this.lastFrameTime = 0;
+          if (this.weatherManager) {
+            audio.setWeatherAmbience(this.weatherManager.currentWeather, this.weatherManager.intensity);
+          }
         }
         if (screen !== 'PAUSED') {
           if (this.resumeCountdownTimer) {
@@ -16267,7 +16926,14 @@
         this.distance = 0;
         this.score = 0;
         this.runCoins = 0;
+        this.bankedRunCoins = 0;
         this.enemiesKilled = 0;
+        this.nearMissCount = 0;
+        this.coinStreak = 0;
+        this.maxCoinStreak = 0;
+        this.lastCoinPickupTime = 0;
+        this.bulletTimeTimer = 0;
+        if (this.floatingTexts) this.floatingTexts.clear();
         this.lives = this.maxLives;
         this.gameSpeed = this.baseSpeed;
         this.reviveUsed = false;
@@ -16321,6 +16987,7 @@
           this.missionManager.onRunStarted();
         }
 
+        this.setAdButtonsBusy(false);
         document.getElementById('adContinueBtn').classList.remove('disabled');
         document.getElementById('adDoubleCoinsBtn').classList.remove('disabled');
         document.getElementById('newRecordBadge').style.display = 'none';
@@ -16480,17 +17147,20 @@
         // Gracefully halt the game loop, save accumulated coin balance to localStorage, reset game state, and transition to Menu
         audio.stopBGM();
 
-        // Accumulate and persist current run coins
-        if (this.runCoins > 0) {
-          this.totalCoins += this.runCoins;
+        // Accumulate and persist only unbanked run coins (prevents double-banking after revive)
+        const unbankedCoins = Math.max(0, this.runCoins - (this.bankedRunCoins || 0));
+        if (unbankedCoins > 0) {
+          this.totalCoins += unbankedCoins;
+          this.bankedRunCoins = this.runCoins;
           this.saveStats();
-          this.showToast(`💰 Saved ${this.runCoins} coins to bank!`);
+          this.showToast(`💰 Saved ${unbankedCoins} coins to bank!`);
         }
 
         // Reset game state
         this.distance = 0;
         this.score = 0;
         this.runCoins = 0;
+        this.bankedRunCoins = 0;
         this.gameSpeed = this.baseSpeed;
         this.lives = this.maxLives;
         this.powerups = [];
@@ -16747,10 +17417,79 @@
         });
       }
 
+      calculateRunPerformanceGrade() {
+        const dist = Math.floor(this.distance);
+        const score = Math.floor(this.score);
+        const nearMiss = this.nearMissCount || 0;
+        const stomps = this.enemiesKilled || 0;
+
+        let grade = 'C';
+        let title = 'ROOKIE DASH';
+        let stars = '⭐';
+        let cssClass = 'grade-c';
+
+        if (score >= 6500 || dist >= 2000 || (dist >= 1400 && nearMiss >= 4)) {
+          grade = 'S+';
+          title = 'GODLIKE DASH';
+          stars = '⭐⭐⭐⭐⭐';
+          cssClass = 'grade-s-plus';
+        } else if (score >= 4200 || dist >= 1300 || (dist >= 900 && nearMiss >= 3)) {
+          grade = 'S';
+          title = 'APEX RUNNER';
+          stars = '⭐⭐⭐⭐';
+          cssClass = 'grade-s';
+        } else if (score >= 2200 || dist >= 700 || stomps >= 3) {
+          grade = 'A';
+          title = 'ELITE DASH';
+          stars = '⭐⭐⭐';
+          cssClass = 'grade-a';
+        } else if (score >= 900 || dist >= 300) {
+          grade = 'B';
+          title = 'VETERAN RUNNER';
+          stars = '⭐⭐';
+          cssClass = 'grade-b';
+        }
+
+        return {
+          grade,
+          title,
+          stars,
+          cssClass,
+          nearMiss,
+          stomps,
+          maxStreak: this.maxCoinStreak || 0
+        };
+      }
+
+      renderRunPerformanceGrade(info) {
+        const gradeLetter = document.getElementById('runGradeLetter');
+        const gradeTitle = document.getElementById('runGradeTitle');
+        const gradeStars = document.getElementById('runGradeStars');
+        const badge = document.getElementById('runGradeBadge');
+        const nearMissEl = document.getElementById('goNearMissCount');
+        const stompEl = document.getElementById('goStompCount');
+        const streakEl = document.getElementById('goMaxStreakCount');
+
+        if (gradeLetter) gradeLetter.textContent = info.grade;
+        if (gradeTitle) gradeTitle.textContent = info.title;
+        if (gradeStars) gradeStars.textContent = info.stars;
+
+        if (badge) {
+          badge.className = `run-grade-badge ${info.cssClass}`;
+        }
+
+        if (nearMissEl) nearMissEl.textContent = info.nearMiss;
+        if (stompEl) stompEl.textContent = info.stomps;
+        if (streakEl) streakEl.textContent = info.maxStreak;
+      }
+
       triggerGameOver(caughtByPursuer = false) {
         this.state = 'GAMEOVER';
         audio.stopBGM();
         audio.gameOver();
+
+        const runGrade = this.calculateRunPerformanceGrade();
+        this.renderRunPerformanceGrade(runGrade);
 
         const prevHighDist = this.highDistance;
         let isNewRecord = false;
@@ -16767,7 +17506,11 @@
           AndroidBridge.hapticHeavy();
         }
 
-        this.totalCoins += this.runCoins;
+        const unbankedCoins = Math.max(0, this.runCoins - (this.bankedRunCoins || 0));
+        if (unbankedCoins > 0) {
+          this.totalCoins += unbankedCoins;
+          this.bankedRunCoins = this.runCoins;
+        }
         this.saveStats();
 
         // Initially hide new record badge while numbers animate
@@ -16790,6 +17533,8 @@
 
         // Transition to Game Over screen so numbers are visible counting up
         this.setScreen('GAMEOVER');
+        this.setAdButtonsBusy(false);
+        this.trimMemory(false);
 
         // Smooth animated number tally over 1200ms
         const tallyDuration = 1200;
@@ -17241,17 +17986,135 @@
         }
       }
 
-      // Ad Reward Callbacks
+      // Proactive Memory Maintenance & JavaScript Heap Optimization
+      trimMemory(severe = false, fromNative = false) {
+        try {
+          // 1. Reset inactive particles in pool
+          if (this.particles) {
+            this.particles.clear();
+          }
+
+          // 2. Clear floating combat and score texts
+          if (this.floatingTexts && this.floatingTexts.texts) {
+            this.floatingTexts.texts.length = 0;
+          }
+
+          // 3. Clear runner motion blur trails
+          if (this.runnerTrails) {
+            this.runnerTrails.length = 0;
+          }
+
+          // 4. Prune passed / offscreen world objects when not playing
+          if (this.state !== 'PLAYING') {
+            if (this.platforms && this.platforms.length > 8) {
+              this.platforms = this.platforms.slice(-8);
+            }
+            if (this.coins) this.coins.length = 0;
+            if (this.enemies) this.enemies.length = 0;
+            if (this.spikes) this.spikes.length = 0;
+            if (this.barriers) this.barriers.length = 0;
+            if (this.powerups) this.powerups.length = 0;
+          }
+
+          // 5. Trim weather manager precipitation arrays
+          if (this.weatherManager) {
+            if (this.weatherManager.splashes) this.weatherManager.splashes.length = 0;
+            if (this.state !== 'PLAYING') {
+              if (this.weatherManager.rainDrops) this.weatherManager.rainDrops.length = 0;
+              if (this.weatherManager.snowFlakes) this.weatherManager.snowFlakes.length = 0;
+              if (this.weatherManager.sandGrains) this.weatherManager.sandGrains.length = 0;
+            }
+          }
+
+          // 6. Evict audio buffer caches if severe low memory condition
+          if (severe && typeof audio !== 'undefined' && audio) {
+            audio._cachedNoiseBuffers = {};
+            audio._cachedRainBuffers = {};
+          }
+
+          // 7. Request Android native WebView cache trim ONLY when initiated from JS
+          // (Avoids circular double webView.clearCache(false) when triggered from MainActivity.performMemoryCleanup)
+          if (!fromNative && typeof AndroidBridge !== 'undefined' && AndroidBridge.requestMemoryCleanup) {
+            AndroidBridge.requestMemoryCleanup();
+          }
+
+          // 8. Trigger V8 garbage collection if available
+          if (typeof window !== 'undefined' && window.gc) {
+            try { window.gc(); } catch (e) {}
+          }
+        } catch (err) {
+          console.warn('[Dashbound] Memory trim non-fatal error:', err);
+        }
+      }
+
+      setAdButtonsBusy(isBusy) {
+        let isCooldown = false;
+        let cooldownSec = 0;
+        try {
+          if (typeof Android !== 'undefined' && Android.isAdCooldownActive && Android.isAdCooldownActive()) {
+            isCooldown = true;
+            cooldownSec = Android.getAdCooldownSeconds ? Number(Android.getAdCooldownSeconds()) : 0;
+          }
+        } catch (e) {}
+
+        if (this.adCooldownRefreshTimer) {
+          clearTimeout(this.adCooldownRefreshTimer);
+          this.adCooldownRefreshTimer = null;
+        }
+        if (isCooldown && cooldownSec > 0) {
+          this.adCooldownRefreshTimer = setTimeout(() => {
+            this.adCooldownRefreshTimer = null;
+            if (!AdManager.isRequesting && !AdManager.isAdActive) {
+              this.setAdButtonsBusy(false);
+            }
+          }, (cooldownSec * 1000) + 250);
+        }
+
+        const contBtn = document.getElementById('adContinueBtn');
+        const dblBtn = document.getElementById('adDoubleCoinsBtn');
+        if (contBtn) {
+          const disableCont = isBusy || this.reviveUsed || isCooldown;
+          contBtn.disabled = disableCont;
+          contBtn.classList.toggle('disabled', disableCont);
+        }
+        if (dblBtn) {
+          const disableDbl = isBusy || this.doubleCoinsUsed || isCooldown;
+          dblBtn.disabled = disableDbl;
+          dblBtn.classList.toggle('disabled', disableDbl);
+        }
+      }
+
+      // Ad Reward Callbacks (strictly idempotent)
       handleAdReward(type) {
-        audio.reward();
+        if (this.state !== 'GAMEOVER') return;
         if (type === 'continue') {
+          if (this.reviveUsed) return;
           this.reviveUsed = true;
-          document.getElementById('adContinueBtn').classList.add('disabled');
+          this.setAdButtonsBusy(false);
+          audio.reward();
           this.lives = 1;
           this.player.invulnerableTimer = 150; // extra invincibility shield
-          this.player.x = this.defaultPlayerX || 120;
-          this.player.y = this.height - 180;
+
+          // Position player safely above the nearest upcoming platform instead of a blind pit drop
+          const anchorX = this.defaultPlayerX || 120;
+          const safePlatform = this.platforms.find(p => p.x + p.w > anchorX + 20 && p.x < this.width - 40) ||
+                               this.platforms.find(p => p.x + p.w > 40) ||
+                               this.platforms[0];
+          if (safePlatform) {
+            const minSpawnX = Math.max(safePlatform.x + 20, 60);
+            const maxSpawnX = Math.min(safePlatform.x + safePlatform.w - this.player.w - 20, this.width - this.player.w - 60);
+            this.player.x = (maxSpawnX >= minSpawnX)
+              ? Math.max(minSpawnX, Math.min(maxSpawnX, anchorX))
+              : Math.max(60, Math.min(this.width - this.player.w - 60, safePlatform.x + 24));
+            this.player.y = safePlatform.y - this.player.h - 40;
+          } else {
+            this.player.x = anchorX;
+            this.player.y = this.height - 180;
+          }
           this.player.vy = -6;
+          this.player.jumpsLeft = 2;
+          this.player.onGround = false;
+          this.player.groundedPlatform = null;
 
           // Clear immediate obstacles in front
           this.enemies = this.enemies.filter(e => e.x > this.player.x + 350 || e.x < this.player.x - 50);
@@ -17259,15 +18122,19 @@
           this.barriers = this.barriers.filter(b => b.x > this.player.x + 350 || b.x < this.player.x - 50);
 
           this.setScreen('PLAYING');
+          audio.startBGM();
           this.updateHUD();
           this.showToast('🎉 Revived! +1 Life & Shield!');
         } else if (type === 'doubleCoins') {
+          if (this.doubleCoinsUsed) return;
           this.doubleCoinsUsed = true;
-          document.getElementById('adDoubleCoinsBtn').classList.add('disabled');
+          this.setAdButtonsBusy(false);
+          audio.reward();
           const bonus = this.runCoins;
           this.totalCoins += bonus;
           this.runCoins *= 2;
-          localStorage.setItem('dashbound_total_coins', this.totalCoins.toString());
+          this.bankedRunCoins = this.runCoins;
+          Storage.setInt(Storage.KEYS.TOTAL_COINS, this.totalCoins);
           document.getElementById('goCoins').textContent = `+${this.runCoins} (Doubled!)`;
           this.particles.createConfetti(this.width, this.height);
           this.showToast(`💰 2x Coins applied! (+${bonus} coins)`);
@@ -17275,53 +18142,15 @@
       }
 
       handleAdFailed(type) {
-        // Fall back gracefully to in-game reward modal so the player is never blocked from reviving
-        this.runSimulatedAd(type, true);
+        AdManager.handleUnavailable(type, 'Ad unavailable — check your internet connection');
       }
 
-      runSimulatedAd(type, isFallback = false) {
-        this.adModal.classList.add('active');
-        const titleEl = document.getElementById('adTitle');
-        const subEl = document.getElementById('adSub');
-        const badgeEl = document.getElementById('adBadge');
-        const timerEl = document.getElementById('adCountdown');
-
-        if (titleEl) {
-          titleEl.textContent = type === 'continue' ? 'Reviving Character (+1 Life)...' : 'Doubling Run Coins...';
-        }
-        if (subEl) {
-          subEl.textContent = isFallback
-            ? 'Ad sponsor offline — claiming free bonus!'
-            : 'Watching short reward video to claim bonus...';
-        }
-        if (badgeEl) {
-          badgeEl.textContent = isFallback ? '⚡ Instant Reward Fallback' : '🎬 Rewarded Sponsor';
-        }
-
-        let count = isFallback ? 3 : 4;
-        if (timerEl) timerEl.textContent = `${count}s`;
-
-        if (this.activeAdTimer) clearInterval(this.activeAdTimer);
-        this.activeAdTimer = setInterval(() => {
-          count--;
-          if (count > 0) {
-            if (timerEl) timerEl.textContent = `${count}s`;
-          } else {
-            clearInterval(this.activeAdTimer);
-            this.activeAdTimer = null;
-            this.adModal.classList.remove('active');
-            this.handleAdReward(type);
-          }
-        }, 1000);
+      runSimulatedAd(type) {
+        AdManager.handleUnavailable(type, 'Ad unavailable — check your internet connection');
       }
 
       cancelSimulatedAd() {
-        if (this.activeAdTimer) {
-          clearInterval(this.activeAdTimer);
-          this.activeAdTimer = null;
-        }
-        this.adModal.classList.remove('active');
-        this.showToast('Reward cancelled. You can revive anytime!');
+        AdManager.cancelActiveAd();
       }
 
       showToast(msg) {
@@ -17395,104 +18224,177 @@
       }
 
       updateHUD() {
-        this.scoreEl.textContent = Math.floor(this.score);
-        this.coinsEl.textContent = this.runCoins;
-        this.distEl.textContent = `${Math.floor(this.distance)}m`;
-        this.highDistEl.textContent = `High: ${this.highDistance}m`;
+        const cache = this.hudCache || (this.hudCache = {});
 
-        // Update Main Menu stats card if present
-        const menuHighDist = document.getElementById('menuHighDist');
-        const menuHighScore = document.getElementById('menuHighScore');
-        if (menuHighDist) menuHighDist.textContent = `${this.highDistance} m`;
-        if (menuHighScore) menuHighScore.textContent = this.highScore;
+        const scoreVal = Math.floor(this.score);
+        if (cache.score !== scoreVal) {
+          cache.score = scoreVal;
+          if (this.scoreEl) this.scoreEl.textContent = scoreVal;
+        }
+
+        if (cache.runCoins !== this.runCoins) {
+          cache.runCoins = this.runCoins;
+          if (this.coinsEl) this.coinsEl.textContent = this.runCoins;
+        }
+
+        const distVal = Math.floor(this.distance);
+        if (cache.distance !== distVal) {
+          cache.distance = distVal;
+          if (this.distEl) this.distEl.textContent = `${distVal}m`;
+        }
+
+        if (cache.highDistance !== this.highDistance) {
+          cache.highDistance = this.highDistance;
+          if (this.highDistEl) this.highDistEl.textContent = `High: ${this.highDistance}m`;
+          if (this.menuHighDistEl) this.menuHighDistEl.textContent = `${this.highDistance} m`;
+        }
+
+        if (cache.highScore !== this.highScore) {
+          cache.highScore = this.highScore;
+          if (this.menuHighScoreEl) this.menuHighScoreEl.textContent = this.highScore;
+        }
 
         // Update fast pace breathing rhythm when sprinting at top speed or in Fast Start
-        if (this.hudBar) {
-          this.hudBar.classList.toggle('fast-pace', this.isFastStartActive() || this.gameSpeed >= 9.5);
+        const isFastStart = this.isFastStartActive();
+        const isFastPace = isFastStart || this.gameSpeed >= 9.5;
+        if (this.hudBar && cache.fastPace !== isFastPace) {
+          cache.fastPace = isFastPace;
+          this.hudBar.classList.toggle('fast-pace', isFastPace);
         }
 
         // Update difficulty HUD badge
-        if (this.hudDiffBadge && this.hudDiffIcon && this.hudDiffText) {
+        if (this.hudDiffBadge && this.hudDiffIcon && this.hudDiffText && cache.difficulty !== this.selectedDifficulty) {
+          cache.difficulty = this.selectedDifficulty;
           const cfg = this.difficultyConfigs[this.selectedDifficulty] || this.difficultyConfigs.MEDIUM;
           this.hudDiffBadge.className = `diff-hud-pill ${cfg.badgeClass}`;
           this.hudDiffIcon.textContent = cfg.icon;
           this.hudDiffText.textContent = cfg.name.toUpperCase();
         }
 
-        // Update active biome weather HUD badge
+        // Update active biome weather HUD badge (reuse single per-frame blended biome)
         if (this.hudWeatherBadge && this.hudWeatherIcon && this.hudWeatherText) {
-          const biome = this.getBlendedBiome();
+          if (!this.currentBlendedBiome || this._lastBlendedBiomeDist !== this.distance) {
+            this.currentBlendedBiome = this.getBlendedBiome();
+            this._lastBlendedBiomeDist = this.distance;
+          }
+          const biome = this.currentBlendedBiome;
           const wType = biome.weather || 'clear';
-          this.hudWeatherBadge.className = `weather-hud-pill ${wType}`;
-          this.hudWeatherIcon.textContent = biome.weatherIcon || '☀️';
-          this.hudWeatherText.textContent = (biome.weatherName || 'CLEAR').toUpperCase();
+          const wIcon = biome.weatherIcon || '☀️';
+          const wName = (biome.weatherName || 'CLEAR').toUpperCase();
+          const weatherKey = `${wType}|${wIcon}|${wName}`;
+          if (cache.weatherKey !== weatherKey) {
+            cache.weatherKey = weatherKey;
+            this.hudWeatherBadge.className = `weather-hud-pill ${wType}`;
+            this.hudWeatherIcon.textContent = wIcon;
+            this.hudWeatherText.textContent = wName;
+          }
         }
 
-        // Update heart icons
-        if (this.heartsBox && this.heartsBox.children) {
-          const hearts = this.heartsBox.children;
-          for (let i = 0; i < hearts.length; i++) {
-            if (i < this.lives) {
-              hearts[i].classList.remove('lost');
-            } else {
-              hearts[i].classList.add('lost');
-            }
+        // Update heart icons using cached elements
+        if (this.heartEls && this.heartEls.length > 0 && cache.lives !== this.lives) {
+          cache.lives = this.lives;
+          for (let i = 0; i < this.heartEls.length; i++) {
+            this.heartEls[i].classList.toggle('lost', i >= this.lives);
           }
         }
 
         // Active Magnet Power-Up Duration Indicator
-        if (this.magnetTimer > 0 && this.state === 'PLAYING') {
-          if (this.magnetHud) {
-            this.magnetHud.classList.add('active');
-            const pct = Math.max(0, Math.min(100, (this.magnetTimer / this.magnetMaxDuration) * 100));
-            this.magnetProgressBar.style.width = `${pct}%`;
-            this.magnetTimerText.textContent = `${this.magnetTimer.toFixed(1)}s`;
-            this.magnetHud.classList.toggle('expiring', this.magnetTimer <= 2.5);
+        if (this.magnetHud) {
+          const magnetActive = this.magnetTimer > 0 && this.state === 'PLAYING';
+          if (cache.magnetActive !== magnetActive) {
+            cache.magnetActive = magnetActive;
+            this.magnetHud.classList.toggle('active', magnetActive);
+            if (!magnetActive) {
+              cache.magnetExpiring = false;
+              this.magnetHud.classList.remove('expiring');
+            }
           }
-        } else if (this.magnetHud) {
-          this.magnetHud.classList.remove('active');
-          this.magnetHud.classList.remove('expiring');
+          if (magnetActive) {
+            const pct = Math.max(0, Math.min(100, (this.magnetTimer / this.magnetMaxDuration) * 100));
+            const pctStr = `${pct.toFixed(1)}%`;
+            if (cache.magnetWidth !== pctStr) {
+              cache.magnetWidth = pctStr;
+              if (this.magnetProgressBar) this.magnetProgressBar.style.width = pctStr;
+            }
+            const timerStr = `${this.magnetTimer.toFixed(1)}s`;
+            if (cache.magnetTimerText !== timerStr) {
+              cache.magnetTimerText = timerStr;
+              if (this.magnetTimerText) this.magnetTimerText.textContent = timerStr;
+            }
+            const isExpiring = this.magnetTimer <= 2.5;
+            if (cache.magnetExpiring !== isExpiring) {
+              cache.magnetExpiring = isExpiring;
+              this.magnetHud.classList.toggle('expiring', isExpiring);
+            }
+          }
         }
 
         // Fast Start 50m Status Indicator
         if (this.fastStartHud) {
-          if (this.isFastStartActive()) {
-            this.fastStartHud.classList.add('active');
+          if (cache.fastStartActive !== isFastStart) {
+            cache.fastStartActive = isFastStart;
+            this.fastStartHud.classList.toggle('active', isFastStart);
+          }
+          if (isFastStart) {
             const remainingDist = Math.max(0, this.fastStartDistance - this.distance);
             const pct = Math.max(0, Math.min(100, (remainingDist / this.fastStartDistance) * 100));
-            if (this.fastStartBar) this.fastStartBar.style.width = `${pct}%`;
-            if (this.fastStartDistText) this.fastStartDistText.textContent = `${Math.ceil(remainingDist)}m`;
-          } else {
-            this.fastStartHud.classList.remove('active');
+            const pctStr = `${pct.toFixed(1)}%`;
+            if (cache.fastStartWidth !== pctStr) {
+              cache.fastStartWidth = pctStr;
+              if (this.fastStartBar) this.fastStartBar.style.width = pctStr;
+            }
+            const remDistCeil = Math.ceil(remainingDist);
+            if (cache.fastStartRem !== remDistCeil) {
+              cache.fastStartRem = remDistCeil;
+              if (this.fastStartDistText) this.fastStartDistText.textContent = `${remDistCeil}m`;
+            }
           }
         }
 
         // Active Energy Shield Status Indicator
         if (this.shieldHud) {
-          if (this.hasShield && this.state === 'PLAYING') {
-            this.shieldHud.classList.add('active');
-            if (this.shieldStatusText) this.shieldStatusText.textContent = 'ACTIVE';
-            if (this.shieldProgressBar) this.shieldProgressBar.style.width = '100%';
-          } else {
-            this.shieldHud.classList.remove('active');
+          const shieldActive = Boolean(this.hasShield && this.state === 'PLAYING');
+          if (cache.shieldActive !== shieldActive) {
+            cache.shieldActive = shieldActive;
+            this.shieldHud.classList.toggle('active', shieldActive);
+            if (shieldActive) {
+              if (this.shieldStatusText) this.shieldStatusText.textContent = 'ACTIVE';
+              if (this.shieldProgressBar) this.shieldProgressBar.style.width = '100%';
+            }
           }
         }
 
         // Active Pursuer Chase Duration & Progress Indicator
         if (this.pursuerHud) {
-          if (this.pursuerChaseActive && this.state === 'PLAYING') {
-            this.pursuerHud.classList.add('active');
+          const pursuerActive = Boolean(this.pursuerChaseActive && this.state === 'PLAYING');
+          if (cache.pursuerActive !== pursuerActive) {
+            cache.pursuerActive = pursuerActive;
+            this.pursuerHud.classList.toggle('active', pursuerActive);
+          }
+          if (pursuerActive) {
             const pct = Math.max(0, Math.min(100, (this.pursuerChaseTimer / this.pursuerDuration) * 100));
-            if (this.pursuerProgressBar) this.pursuerProgressBar.style.width = `${pct}%`;
-            if (this.pursuerTimerText) this.pursuerTimerText.textContent = `${this.pursuerChaseTimer.toFixed(1)}s`;
-          } else {
-            this.pursuerHud.classList.remove('active');
+            const pctStr = `${pct.toFixed(1)}%`;
+            if (cache.pursuerWidth !== pctStr) {
+              cache.pursuerWidth = pctStr;
+              if (this.pursuerProgressBar) this.pursuerProgressBar.style.width = pctStr;
+            }
+            const timerStr = `${this.pursuerChaseTimer.toFixed(1)}s`;
+            if (cache.pursuerTimerText !== timerStr) {
+              cache.pursuerTimerText = timerStr;
+              if (this.pursuerTimerText) this.pursuerTimerText.textContent = timerStr;
+            }
           }
         }
 
-        // Update Passive Skin Perk HUD Badge
+        // Update Passive Skin Perk HUD Badge only when equipped skin or active bonus changes
         if (this.playerStatsEngine) {
-          this.playerStatsEngine.updateUI();
+          const skin = this.playerStatsEngine.getEquippedSkin();
+          const bonus = this.playerStatsEngine.getActiveBonus();
+          const skinPerkKey = `${skin ? skin.id : ''}|${bonus ? bonus.label : ''}`;
+          if (cache.skinPerkKey !== skinPerkKey) {
+            cache.skinPerkKey = skinPerkKey;
+            this.playerStatsEngine.updateUI();
+          }
         }
       }
 
@@ -17720,7 +18622,7 @@
           const enemyChanceMult = diffCfg.enemyChanceMult || 1.0;
           const spikeChanceMult = diffCfg.spikeChanceMult || 1.0;
 
-          if (dist >= 50 && platW > 180) {
+          if (dist >= 50 && platW > 180 && newPlatform.type !== 'moving') {
             const enemyX = newPlatform.x + platW * 0.5;
             const canSpawnEnemy = (enemyX - this.lastObstacleX) >= currentMinObstacleDist;
             const spawnEnemyChance = Math.min(0.9, (dist < 100 ? 0.45 : 0.65) * enemyChanceMult);
@@ -17741,7 +18643,7 @@
             }
           }
 
-          if (dist >= 100 && platW > 220) {
+          if (dist >= 100 && platW > 220 && newPlatform.type !== 'moving') {
             const spikeX = newPlatform.x + platW * 0.75;
             const canSpawnSpike = (spikeX - this.lastObstacleX) >= currentMinObstacleDist;
             const spawnSpikeChance = Math.min(0.85, (dist < 200 ? 0.4 : 0.6) * spikeChanceMult);
@@ -17779,8 +18681,93 @@
         }
       }
 
+      triggerNearMiss(x, y) {
+        this.nearMissCount = (this.nearMissCount || 0) + 1;
+        this.score += 150;
+        this.bulletTimeTimer = 7; // brief 110ms slow-mo punch
+        audio.nearMiss();
+        AndroidBridge.hapticLight();
+        this.shake(3, 6);
+        if (this.particles) {
+          this.particles.create(x, y, 10, '#38BDF8', 3.2, 3.0, 'star');
+          this.particles.create(x, y, 6, '#FDE047', 2.5, 2.5, 'circle');
+        }
+        if (this.floatingTexts) {
+          this.floatingTexts.spawn(x, y - 25, '⚡ CLOSE CALL! +150', '#38BDF8', 17, '#0F172A', 1.4);
+        }
+        this.triggerHudStatAction('trophy');
+        if (this.missionManager && typeof this.missionManager.onNearMiss === 'function') {
+          this.missionManager.onNearMiss();
+        }
+      }
+
+      drawSpeedWarpLines(ctx) {
+        if (this.gameSpeed < 8.5 && !this.isFastStartActive()) return;
+        ctx.save();
+        const intensity = Math.min(1.0, (this.gameSpeed - 8.0) / 4.5);
+        const time = performance.now();
+        const lineCount = Math.floor(6 + intensity * 8);
+
+        ctx.lineWidth = 2.0;
+        for (let i = 0; i < lineCount; i++) {
+          const y = (i / lineCount) * this.height + Math.sin(time * 0.004 + i * 2) * 12;
+          const speed = (time * (1.2 + (i % 4) * 0.4)) % (this.width + 300);
+          const x = this.width - speed;
+          const length = 90 + (i % 3) * 60 * intensity;
+
+          const grad = ctx.createLinearGradient(x, y, x + length, y);
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          grad.addColorStop(0.5, `rgba(255, 255, 255, ${0.35 * intensity})`);
+          grad.addColorStop(1, `rgba(6, 182, 212, ${0.65 * intensity})`);
+
+          ctx.strokeStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + length, y);
+          ctx.stroke();
+        }
+
+        // Edge hyperspace vignette flare
+        if (intensity > 0.4) {
+          const edgeGrad = ctx.createLinearGradient(0, 0, this.width, 0);
+          edgeGrad.addColorStop(0, `rgba(56, 189, 248, ${0.12 * intensity})`);
+          edgeGrad.addColorStop(0.12, 'rgba(56, 189, 248, 0)');
+          edgeGrad.addColorStop(0.88, 'rgba(56, 189, 248, 0)');
+          edgeGrad.addColorStop(1, `rgba(56, 189, 248, ${0.15 * intensity})`);
+          ctx.fillStyle = edgeGrad;
+          ctx.fillRect(0, 0, this.width, this.height);
+        }
+        ctx.restore();
+      }
+
+      drawBulletTimeVignette(ctx) {
+        if (this.bulletTimeTimer <= 0) return;
+        ctx.save();
+        const alpha = Math.min(0.35, (this.bulletTimeTimer / 7) * 0.35);
+        ctx.fillStyle = `rgba(56, 189, 248, ${alpha * 0.5})`;
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        // Radial gold/cyan shock lens
+        const rad = ctx.createRadialGradient(this.width / 2, this.height / 2, this.width * 0.25, this.width / 2, this.height / 2, this.width * 0.7);
+        rad.addColorStop(0, 'rgba(253, 224, 71, 0)');
+        rad.addColorStop(1, `rgba(56, 189, 248, ${alpha})`);
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, this.width, this.height);
+        ctx.restore();
+      }
+
       update(dt) {
         if (this.state !== 'PLAYING') return;
+
+        // Cinematic Bullet-Time Dilation during Near-Miss close calls
+        if (this.bulletTimeTimer > 0) {
+          this.bulletTimeTimer--;
+          dt *= 0.45;
+        }
+
+        if (this.floatingTexts) {
+          this.floatingTexts.update();
+        }
 
         // Synchronize adaptive procedural BGM (tempo & stem layers)
         audio.updateBGM(this.distance, this.gameSpeed);
@@ -17815,6 +18802,9 @@
         // Distance & score accumulation
         const stepDist = (this.gameSpeed * 0.06);
         this.distance += stepDist;
+        // Compute blended biome once per frame and reuse across update(), updateHUD(), and draw()
+        this.currentBlendedBiome = this.getBlendedBiome();
+        this._lastBlendedBiomeDist = this.distance;
         const scoreMult = this.playerStatsEngine ? this.playerStatsEngine.getScoreMultiplier() : 1.0;
         this.score += stepDist * 1.5 * scoreMult;
 
@@ -17897,6 +18887,12 @@
           this.showToast('⚡ Normal Speed Resumed');
         }
 
+        // In-run periodic memory compaction every 3,000 meters to prevent heap bloat
+        if (this.distance - (this.lastMemTrimDist || 0) >= 3000) {
+          this.lastMemTrimDist = this.distance;
+          this.trimMemory(false);
+        }
+
         // Player physics
         this.player.vy += this.gravity;
         this.player.y += this.player.vy;
@@ -17964,6 +18960,8 @@
             if (!wasOnGround) {
               // Landing impact dust puff at runner's feet
               this.particles.createDust(this.player.x + this.player.w / 2, p.y);
+              this.player.scaleX = 1.25;
+              this.player.scaleY = 0.76;
             }
             this.player.y = p.y - this.player.h;
             this.player.vy = 0;
@@ -18144,15 +19142,29 @@
             const dist = Math.hypot(px - c.x, py - c.y);
             if (dist < c.radius + 24) {
               c.collected = true;
+              const now = performance.now();
+              if (now - (this.lastCoinPickupTime || 0) < 1100) {
+                this.coinStreak = (this.coinStreak || 0) + 1;
+              } else {
+                this.coinStreak = 1;
+              }
+              this.lastCoinPickupTime = now;
+              if (this.coinStreak > (this.maxCoinStreak || 0)) {
+                this.maxCoinStreak = this.coinStreak;
+              }
+
               if (c.isDiamond) {
                 this.diamonds = (this.diamonds || 0) + 1;
                 this.runDiamonds = (this.runDiamonds || 0) + 1;
                 Storage.setInt(Storage.KEYS.DIAMONDS, this.diamonds);
                 this.score += 50;
-                audio.coin();
+                audio.coin(this.coinStreak);
                 AndroidBridge.hapticLight();
                 this.particles.createCelebrationExplosion(c.x, c.y, 25);
                 this.showToast('💎 +1 Diamond Found!');
+                if (this.floatingTexts) {
+                  this.floatingTexts.spawn(c.x, c.y - 12, '💎 +1 GEM', '#38BDF8', 16);
+                }
                 if (this.missionManager) {
                   this.missionManager.onDiamondCollected(1);
                 }
@@ -18177,10 +19189,21 @@
                 }
                 this.runCoins += coinGain;
                 this.score += 10 * coinGain;
-                audio.coin();
+                audio.coin(this.coinStreak);
                 AndroidBridge.hapticLight();
                 this.particles.createCoinSparkle(c.x, c.y);
                 this.triggerHudStatAction('coin');
+
+                if (this.floatingTexts) {
+                  if (this.coinStreak >= 10 && this.coinStreak % 5 === 0) {
+                    this.floatingTexts.spawn(px, py - 32, `🔥 ${this.coinStreak} STREAK!`, '#F59E0B', 18, '#000', 1.45);
+                  } else if (this.coinStreak === 5) {
+                    this.floatingTexts.spawn(px, py - 28, '⚡ 5 COMBO!', '#FBBF24', 16, '#000', 1.35);
+                  } else {
+                    this.floatingTexts.spawn(c.x, c.y - 8, `+${10 * coinGain}`, '#FEF08A', 14);
+                  }
+                }
+
                 if (this.missionManager) {
                   this.missionManager.onRunCoinUpdate(this.runCoins);
                 }
@@ -18266,18 +19289,20 @@
                 this.totalEnemiesKilled = (this.totalEnemiesKilled || 0) + 1;
                 Storage.setInt(Storage.KEYS.ENEMIES_KILLED, this.totalEnemiesKilled);
 
-                // Reward bonus score and coins
+                // Reward bonus score and run coins (banked once on Game Over or Return to Menu)
                 const stompBonus = this.playerStatsEngine ? this.playerStatsEngine.getStompBonusCoins() : 0;
                 const stompCoins = 3 + stompBonus;
                 const stompScore = 50;
                 this.runCoins += stompCoins;
-                this.totalCoins += stompCoins;
                 this.score += stompScore;
-                this.saveStats();
+                this.updateHUD();
 
                 audio.jump();
                 audio.coin();
                 AndroidBridge.hapticMedium();
+                if (this.floatingTexts) {
+                  this.floatingTexts.spawn(e.x, e.y - 25, '💥 STOMP! +50', '#F43F5E', 18);
+                }
                 this.showToast(`💥 STOMP! +50 pts & ${stompCoins} coins${stompBonus > 0 ? ' (Perk +'+stompBonus+')' : ''}`);
                 if (this.missionManager && typeof this.missionManager.onEnemyDefeated === 'function') {
                   this.missionManager.onEnemyDefeated();
@@ -18300,6 +19325,15 @@
                 this.missionManager.onEnemyJumpedOver();
               }
               this.particles.create(e.x, e.y - 12, 6, '#10B981', 2.2, 2.5, 'star');
+              // Near-miss check: runner skimmed dangerously close to the enemy without getting hit
+              if (this.player.invulnerableTimer === 0 && !this.isFastStartActive()) {
+                const dx = (this.player.x + this.player.w / 2) - e.x;
+                const dy = (this.player.y + this.player.h / 2) - e.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist <= e.radius + 36) {
+                  this.triggerNearMiss(this.player.x + this.player.w / 2, this.player.y + this.player.h / 2);
+                }
+              }
             }
           }
 
@@ -18322,6 +19356,17 @@
               this.player.y < s.y
             ) {
               this.takeDamage(s.x);
+            }
+          }
+
+          // Near-miss detection for spikes (skimming narrowly over top without touching)
+          if (!s.nearMissed && this.player.x > s.x + s.w) {
+            s.nearMissed = true;
+            if (this.player.invulnerableTimer === 0 && !this.isFastStartActive()) {
+              const clearanceY = (s.y - s.h) - (this.player.y + this.player.h);
+              if (clearanceY >= -6 && clearanceY <= 28) {
+                this.triggerNearMiss(this.player.x + this.player.w / 2, this.player.y + this.player.h);
+              }
             }
           }
 
@@ -18369,6 +19414,9 @@
                 }
 
                 this.score += 30;
+                if (this.floatingTexts) {
+                  this.floatingTexts.spawn(b.x + b.w / 2, b.y - 15, '💥 SHATTER! +30', '#34D399', 16);
+                }
                 if (isDownwardStomp) {
                   this.player.vy = this.jumpForce * 0.8;
                   this.player.jumpsLeft = 1;
@@ -18391,6 +19439,17 @@
                     this.takeDamage(b.x);
                   }
                 }
+              }
+            }
+          }
+
+          // Near-miss detection for unbroken barrier leap
+          if (!b.nearMissed && this.player.x > b.x + b.w) {
+            b.nearMissed = true;
+            if (!b.broken && this.player.invulnerableTimer === 0 && !this.isFastStartActive()) {
+              const clearanceY = b.y - (this.player.y + this.player.h);
+              if (clearanceY >= -8 && clearanceY <= 26) {
+                this.triggerNearMiss(this.player.x + this.player.w / 2, this.player.y + this.player.h);
               }
             }
           }
@@ -18521,7 +19580,7 @@
         this.generateWorld();
         this.particles.update();
         if (this.weatherManager) {
-          const blendedBiome = this.getBlendedBiome();
+          const blendedBiome = this.currentBlendedBiome || this.getBlendedBiome();
           if (this.particles) this.particles.activeBiome = blendedBiome;
           this.weatherManager.update(blendedBiome, this.gameSpeed);
         }
@@ -18543,15 +19602,26 @@
           this.shakeTime = 0;
         }
 
-        const isLowPerf = this.settingsManager && this.settingsManager.get('performanceMode') === 'LOW';
-        const biome = this.getBlendedBiome();
+        const perfMode = this.settingsManager ? this.settingsManager.get('performanceMode') : 'HIGH';
+        const isLowPerf = perfMode === 'LOW' || perfMode === 'ULTRA-LOW';
+        if (!this.currentBlendedBiome || this._lastBlendedBiomeDist !== this.distance) {
+          this.currentBlendedBiome = this.getBlendedBiome();
+          this._lastBlendedBiomeDist = this.distance;
+        }
+        const biome = this.currentBlendedBiome;
 
-        // 1. Dynamic Sky Gradient (Transitions with distance progression)
-        const skyGradient = ctx.createLinearGradient(0, 0, 0, this.height);
-        skyGradient.addColorStop(0, biome.skyTop);
-        skyGradient.addColorStop(0.65, biome.skyMid);
-        skyGradient.addColorStop(1, biome.skyBottom);
-        ctx.fillStyle = skyGradient;
+        // 1. Dynamic Sky Gradient (Cached per biome / 0.05 transition step / canvas height)
+        const biomeBlendKey = biome._blendKey || biome.id;
+        const skyKey = `${biomeBlendKey}|${this.height}`;
+        if (!this._skyGradCache || this._skyGradKey !== skyKey) {
+          const skyGradient = ctx.createLinearGradient(0, 0, 0, this.height);
+          skyGradient.addColorStop(0, biome.skyTop);
+          skyGradient.addColorStop(0.65, biome.skyMid);
+          skyGradient.addColorStop(1, biome.skyBottom);
+          this._skyGradCache = skyGradient;
+          this._skyGradKey = skyKey;
+        }
+        ctx.fillStyle = this._skyGradCache;
         ctx.fillRect(0, 0, this.width, this.height);
 
         // 2. Twinkling Background Stars (Night / Cyber zones)
@@ -18572,35 +19642,41 @@
           ctx.restore();
         }
 
-        // 3. Shimmering Aurora Borealis Ribbon (Midnight & Cyber zones)
+        // 3. Shimmering Aurora Borealis Ribbon (Cached local gradient translated by waveY)
         if (biome.starsOpacity > 0.3) {
           ctx.save();
           const auroraAlpha = Math.min(0.26, (biome.starsOpacity - 0.25) * 0.32);
           const t = performance.now() * 0.0012;
           const waveY = this.height * 0.18 + Math.sin(t) * 12;
 
-          const auroraGrad = ctx.createLinearGradient(0, waveY - 45, 0, waveY + 55);
-          if (biome.id === 'night') {
-            auroraGrad.addColorStop(0, 'rgba(52, 211, 153, 0)');
-            auroraGrad.addColorStop(0.5, `rgba(52, 211, 153, ${auroraAlpha})`);
-            auroraGrad.addColorStop(0.8, `rgba(56, 189, 248, ${auroraAlpha * 0.75})`);
-            auroraGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
-          } else {
-            auroraGrad.addColorStop(0, 'rgba(244, 114, 182, 0)');
-            auroraGrad.addColorStop(0.5, `rgba(244, 114, 182, ${auroraAlpha})`);
-            auroraGrad.addColorStop(0.8, `rgba(168, 85, 247, ${auroraAlpha * 0.75})`);
-            auroraGrad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+          const auroraKey = `${biomeBlendKey}|${this.height}`;
+          if (!this._auroraGradCache || this._auroraGradKey !== auroraKey) {
+            const auroraGrad = ctx.createLinearGradient(0, -45, 0, 55);
+            if (biome.id === 'night') {
+              auroraGrad.addColorStop(0, 'rgba(52, 211, 153, 0)');
+              auroraGrad.addColorStop(0.5, `rgba(52, 211, 153, ${auroraAlpha})`);
+              auroraGrad.addColorStop(0.8, `rgba(56, 189, 248, ${auroraAlpha * 0.75})`);
+              auroraGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            } else {
+              auroraGrad.addColorStop(0, 'rgba(244, 114, 182, 0)');
+              auroraGrad.addColorStop(0.5, `rgba(244, 114, 182, ${auroraAlpha})`);
+              auroraGrad.addColorStop(0.8, `rgba(168, 85, 247, ${auroraAlpha * 0.75})`);
+              auroraGrad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+            }
+            this._auroraGradCache = auroraGrad;
+            this._auroraGradKey = auroraKey;
           }
 
-          ctx.fillStyle = auroraGrad;
+          ctx.translate(0, waveY);
+          ctx.fillStyle = this._auroraGradCache;
           ctx.beginPath();
-          ctx.moveTo(0, waveY);
+          ctx.moveTo(0, 0);
           for (let x = 0; x <= this.width; x += 40) {
-            const y = waveY + Math.sin(x * 0.006 + t * 1.6) * 18 + Math.cos(x * 0.003 + t) * 10;
+            const y = Math.sin(x * 0.006 + t * 1.6) * 18 + Math.cos(x * 0.003 + t) * 10;
             ctx.lineTo(x, y);
           }
-          ctx.lineTo(this.width, waveY + 60);
-          ctx.lineTo(0, waveY + 60);
+          ctx.lineTo(this.width, 60);
+          ctx.lineTo(0, 60);
           ctx.closePath();
           ctx.fill();
           ctx.restore();
@@ -18707,8 +19783,19 @@
           this.weatherManager.drawPrecipitation(ctx);
         }
 
+        // 15.6 Floating Combat & Bonus Text
+        if (this.floatingTexts) {
+          this.floatingTexts.draw(ctx);
+        }
+
         // Restore Dynamic Altitude Camera Framing Matrix Transformation
         ctx.restore();
+
+        // 15.7 AAA Speed Hyperspace Warp Lines
+        this.drawSpeedWarpLines(ctx);
+
+        // 15.8 Near-Miss Bullet-Time Shock Vignette
+        this.drawBulletTimeVignette(ctx);
 
         // 15.5 Pursuer Chase Screen-Space Threat Vignette
         if (this.pursuerChaseActive) {
@@ -18738,7 +19825,8 @@
       initPursuer() {
         this.pursuerW = 46;
         this.pursuerCreep = 0;
-        this.pursuerX = -200;
+        const startOffscreenX = -((this.width || 960) * 0.25) - this.pursuerW;
+        this.pursuerX = startOffscreenX;
         this.pursuerY = this.height * 0.5;
         this.pursuerTargetY = this.height * 0.5;
         this.pursuerEntrance = 0;
@@ -18748,7 +19836,7 @@
         const segmentCount = 18;
         for (let i = 0; i < segmentCount; i++) {
           this.pursuerSegments.push({
-            x: -200 - i * 22,
+            x: startOffscreenX - i * 22,
             y: this.height * 0.5,
             radius: Math.max(10, 36 - i * 1.5),
             angle: 0
@@ -18764,7 +19852,7 @@
         this.pursuerLunge = 0;
         this.pursuerCreep = 0;
         this.pursuerW = 46;
-        this.pursuerX = -200;
+        this.pursuerX = -((this.width || 960) * 0.25) - this.pursuerW;
         this.pursuerY = this.player.y;
         this.pursuerTargetY = this.player.y;
 
@@ -18835,24 +19923,31 @@
         const time = performance.now();
 
         if (this.pursuerChaseActive) {
-          // 1. Entrance & Stalking positioning with safe visual offset
+          // 1. Entrance & Stalking positioning with responsive dynamic offset
           this.pursuerEntrance = Math.min(1.0, this.pursuerEntrance + dt * 1.4);
 
-          // Safe visual offset: front of the Pursuer idles at X = -20 to 0 (hovering on the left edge)
-          // The pursuer head & mandibles extend this.pursuerW (46px) ahead of pursuerX
-          const idleFrontX = -10 + Math.sin(time * 0.003) * 10; // oscillates smoothly between -20 and 0
+          // Responsive stalk distance behind player:
+          // Gap hovers between 5% and 8% of screen width (this.width) behind this.player.x
+          const minGap = this.width * 0.05;
+          const maxGap = this.width * 0.08;
+          const baseGap = (minGap + maxGap) * 0.5; // 6.5% of this.width
+          const hoverAmp = (maxGap - minGap) * 0.5; // 1.5% of this.width
+          const dynamicGap = baseGap + Math.sin(time * 0.003) * hoverAmp;
+
+          // Front of the Pursuer (mandibles/head tip) hovers dynamically behind player
+          const idleFrontX = this.player.x - dynamicGap;
           const baseTargetX = idleFrontX - this.pursuerW;
 
           // Decay obstacle/stumble catch-up surge over time when running cleanly
           if (this.pursuerCreep > 0) {
-            this.pursuerCreep = Math.max(0, this.pursuerCreep - dt * 20);
+            this.pursuerCreep = Math.max(0, this.pursuerCreep - dt * (this.width * 0.025));
           }
 
           // Rubber-banding: if player slows down or falls behind their anchor, pursuer visually creeps closer
-          const anchorX = this.defaultPlayerX || 120;
+          const anchorX = this.defaultPlayerX || (this.width * 0.125);
           const playerLag = Math.max(0, anchorX - this.player.x);
 
-          const offscreenStartX = -200 - this.pursuerW;
+          const offscreenStartX = -(this.width * 0.25) - this.pursuerW;
           const entranceTargetX = offscreenStartX + (baseTargetX - offscreenStartX) * this.pursuerEntrance;
           const stalkTargetX = entranceTargetX + (this.pursuerCreep || 0) + (playerLag * 0.6);
 
@@ -18889,7 +19984,7 @@
           this.pursuerY = this.player.y + this.player.h * 0.5;
         } else {
           // Retreat smoothly off-screen when chase ends
-          this.pursuerX -= 340 * dt;
+          this.pursuerX -= Math.max(340, (this.width || 960) * 0.35) * dt;
         }
 
         // Kinematic inverse constraint update for the worm segments
@@ -21777,21 +22872,30 @@
       }
 
       loop(time) {
-        // BUG FIX: Handle falsy 0 value on the first frame to prevent infinite skipping
-        if (!this.lastFrameTime) {
+        // If a rewarded ad is actively presenting full-screen, pause rendering loop to yield 100% CPU/GPU to the ad
+        if (window.AdManager && window.AdManager.isAdActive) {
+          this.lastFrameTime = 0;
+          requestAnimationFrame((t) => this.loop(t));
+          return;
+        }
+
+        // Handle initial frame timestamp or resume after ad / background pause (> 500ms gap)
+        if (!this.lastFrameTime || (time - this.lastFrameTime > 500)) {
           this.lastFrameTime = time;
         }
 
         const elapsed = time - this.lastFrameTime;
 
-        // Throttle to strictly 60 FPS (1000ms / 60 = ~16.6ms) to prevent 2x speed on 120Hz displays
-        if (elapsed < 15) {
+        // Strict 60 FPS Capping (1000ms / 60 = 16.666ms)
+        // Prevents high-refresh rate displays (90Hz / 120Hz / 144Hz) from running too fast and burning battery
+        const frameInterval = 1000 / 60; // 16.666ms
+        if (elapsed < frameInterval - 0.8) {
           requestAnimationFrame((t) => this.loop(t));
           return;
         }
 
-        this.lastFrameTime = time - (elapsed % 16.66);
-        const dt = Math.min(elapsed / 1000, 0.1);
+        this.lastFrameTime = time - (elapsed % frameInterval);
+        const dt = Math.min(elapsed / 1000, 0.05);
         this.lastTime = time;
 
         // Dynamically monitor frame rate for particle throttling & thermal auto-throttling
@@ -21851,36 +22955,19 @@
     const game = new DashboundGame();
     window.game = game;
 
-    // PART 1: Native Android Back-Button Handler
+    // Memory Maintenance Handler for Android OS & WebView low-memory triggers
+    window.trimGameMemory = function(severe) {
+      if (window.game && typeof window.game.trimMemory === 'function') {
+        window.game.trimMemory(severe, true);
+      }
+    };
+
+    // PART 1: Native Android Back-Button Handler (Modals evaluated strictly BEFORE screens)
     window.onNativeBackPressed = function() {
       if (!window.game) return;
       const g = window.game;
 
-      // 1. If currently playing, pause the game
-      if (g.state === 'PLAYING') {
-        g.pauseGame();
-        return;
-      }
-
-      // 2. If paused, resume the game
-      if (g.state === 'PAUSED') {
-        g.resumeGame();
-        return;
-      }
-
-      // 3. If in CUSTOMIZER screen, return to MENU
-      if (g.state === 'CUSTOMIZER') {
-        g.setScreen('MENU');
-        return;
-      }
-
-      // 4. If exit confirmation modal is already open, close it (cancel exit)
-      if (g.isExitModalOpen) {
-        g.closeExitModal();
-        return;
-      }
-
-      // 4.5. If Privacy Policy & Terms modal is open, close it
+      // 1. Privacy Policy & Terms reader modal
       if (g.isPrivacyReaderOpen) {
         g.isPrivacyReaderOpen = false;
         const pModal = document.getElementById('privacyReaderModal');
@@ -21888,32 +22975,52 @@
         return;
       }
 
-      // 4.6. If UPGRADE modal is open, close it
-      if (g.upgradeManager && g.upgradeManager.isOpen) {
-        g.upgradeManager.closeModal();
+      // 2. Exit / Forfeit confirmation modal
+      if (g.isExitModalOpen) {
+        g.closeExitModal();
         return;
       }
 
-      // 5. If SETTINGS modal is open, close it
+      // 3. Mandatory first-time Consent modal: do NOT fall through and open #exitModal behind it
+      if (g.isConsentModalOpen) {
+        return;
+      }
+
+      // 4. Active Ad modal or presenting rewarded ad
+      const adModalEl = document.getElementById('adModal');
+      if ((window.AdManager && window.AdManager.isAdActive) || (adModalEl && adModalEl.classList.contains('active'))) {
+        if (adModalEl && adModalEl.classList.contains('active') && window.AdManager && window.AdManager.cancelActiveAd) {
+          window.AdManager.cancelActiveAd();
+        }
+        return;
+      }
+
+      // 5. Settings modal
       if (g.settingsManager && g.settingsManager.isOpen) {
         g.settingsManager.closeModal();
         return;
       }
 
-      // 6. If STREAK modal is open, close it
+      // 6. Upgrade modal
+      if (g.upgradeManager && g.upgradeManager.isOpen) {
+        g.upgradeManager.closeModal();
+        return;
+      }
+
+      // 7. Daily Streak modal
       if (g.isStreakModalOpen) {
         g.isStreakModalOpen = false;
         if (g.streakModal) g.streakModal.classList.remove('active');
         return;
       }
 
-      // 6.5. If MENU TOUR is active, dismiss it
+      // 8. Menu Tour overlay
       if (g.menuTourManager && g.menuTourManager.isActive) {
         g.menuTourManager.dismissTour();
         return;
       }
 
-      // 7. If INFO or TUTORIAL modal is open, close it
+      // 9. How to Play / Tutorial modal
       if (g.isInfoModalOpen) {
         g.closeHowToPlayGuide(false);
         return;
@@ -21923,7 +23030,27 @@
         return;
       }
 
-      // 8. If on MENU screen (with no modals open), show confirmation modal to prevent accidental exit
+      // 10. Active gameplay screens
+      if (g.state === 'PLAYING') {
+        g.pauseGame();
+        return;
+      }
+
+      if (g.state === 'PAUSED') {
+        g.resumeGame();
+        return;
+      }
+
+      if (g.state === 'CUSTOMIZER') {
+        g.setScreen('MENU');
+        return;
+      }
+
+      if (g.state === 'GAMEOVER') {
+        g.setScreen('MENU');
+        return;
+      }
+
       if (g.state === 'MENU') {
         g.openExitModal();
       }
